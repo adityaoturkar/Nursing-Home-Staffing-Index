@@ -170,7 +170,7 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# /site  (not ignored: this project's website lives in site/)
 
 # mypy
 .mypy_cache/
@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data (downloaded from CMS, rebuilt with `nhindex download` and `nhindex load`)
+data/
+
+# macOS
+.DS_Store
+
+# Claude Code conversation exports (can hold private details)
+transcripts/
+scripts/export_transcript.py
+
+# Excel lock files (created while a spreadsheet is open)
+~$*

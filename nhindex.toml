@@ -1,0 +1,9 @@
+# Settings for the nursing home staffing data pipeline.
+# Command-line options override these for a single run, for example:
+#   uv run nhindex --states CA,NV download
+
+# States to download, load and check: 2-letter codes, or ["ALL"].
+states = ["CA"]
+
+# How many of the most recent PBJ quarters to use.
+quarters = 8

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do our numbers match? California, Q2 2026</title>
+<meta name="claude:search" content="A data check page from a nursing home staffing index. It compares California nursing home staffing figures for April to June 2026, built from federal payroll data, against the figures published by another organization, nursing home by nursing home. It reads like an audit report: a headline finding, a grid of matched nursing homes, comparison tables and a plain-language explanation of method.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--slate:light-dark(#4a5563,#a7b0bb);--line:light-dark(#dde2e8,#2a323b);--soft:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--on-yel:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-size:.92em}html{scroll-padding-top:72px}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:14px;font-size:14px;color:var(--slate)}
+header.top b{color:var(--ink);font-weight:800}
+.hero{padding:40px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 18px}
+.lede{font-size:18px;max-width:60ch;margin:0 0 22px}
+.slab{background:var(--yel);color:var(--on-yel);padding:22px 24px;display:inline-block}
+.slab .big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.slab .sub{font-size:15px;font-weight:500;margin-top:6px}
+.homes{display:grid;grid-template-columns:repeat(auto-fill,minmax(9px,1fr));gap:2px}
+.homes i{aspect-ratio:1;background:var(--ink);display:block}
+.homes i.alpha{background:var(--yel)}
+.cap{font-size:14px;color:var(--slate);margin-top:10px}
+.cap b{color:var(--ink)}
+.key{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:4px}
+nav.sec{position:static;background:var(--bg);border-block:1px solid var(--line)}
+nav.sec .wrap{display:flex;gap:22px;white-space:nowrap;padding-block:12px;font-size:14px;font-weight:700}
+nav.sec a{text-decoration:none;color:var(--slate)}nav.sec a:hover,nav.sec a:focus-visible{color:var(--ink);text-decoration:underline}
+@media(min-width:900px){nav.sec{position:sticky;top:0;z-index:2}}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--soft)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:0 0 10px;max-width:30ch}
+h3{font-size:19px;margin:32px 0 8px}
+p{max-width:70ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--slate);font-size:13.5px}
+td.n,th.n{text-align:right}
+.ok{font-weight:800}
+.ok::before{content:"";display:inline-block;width:9px;height:9px;background:var(--yel);margin-right:6px;outline:1px solid var(--on-yel)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:22px 0 6px}
+.facts div{border-top:3px solid var(--ink);padding-top:10px}
+.facts b{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.facts span{font-size:14px;color:var(--slate)}
+ol.causes{padding-left:22px;max-width:75ch}ol.causes li{margin-bottom:12px}
+.note{font-size:14px;color:var(--slate)}
+footer{padding:28px 0 48px;font-size:14px;color:var(--slate)}
+footer ul{padding-left:18px}
+@media(max-width:860px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--slate);font-weight:700}.stack td:empty{display:none}.homes{grid-template-columns:repeat(auto-fill,minmax(7px,1fr))}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="top"><div class="wrap"><span><b>Nursing Home Staffing Index</b> · Data check</span><span>California · Q2 2026 (April–June) · Checked December 23, 2026</span></div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Our California staffing numbers match LTCCC's, nursing home for nursing home</h1>
+    <p class="lede">Before we publish anything, we check our numbers against another group that works from the same federal data. For April to June 2026, every California nursing home came out the same, and our state totals matched all 8 published figures we checked.</p>
+    <div class="slab"><div class="big">1,146 of 1,146</div><div class="sub">nursing homes match on every measure</div></div>
+  </div>
+  <div>
+    <div class="homes" id="homes" role="img" aria-label="1,146 squares, one for each California nursing home. All of them match."></div>
+    <p class="cap">One square per California nursing home. <span class="key" style="background:var(--yel);outline:1px solid var(--on-yel)"></span><b>23</b> have a letter in their facility ID (such as 05A364), which spreadsheets often break. They match too.</p>
+  </div>
+</div></div>
+
+<nav class="sec" aria-label="Sections"><div class="wrap scroll">
+  <a href="#compared">What we compared</a><a href="#totals">State totals</a><a href="#homes-check">By nursing home</a><a href="#causes">Why numbers can differ</a><a href="#sources">Sources</a>
+</div></nav>
+
+<section id="compared"><div class="wrap cols">
+  <div>
+    <h2>Two teams, one federal source</h2>
+    <p><b>Our numbers</b> come from the Payroll Based Journal, run by the Centers for Medicare &amp; Medicaid Services (CMS). Every nursing home must report the hours its nursing staff are paid to work, day by day.</p>
+    <p><b>LTCCC's numbers</b> come from the Long Term Care Community Coalition, a nonprofit advocacy group. It publishes the same payroll data, nursing home by nursing home, every quarter on nursinghome411.org.</p>
+  </div>
+  <div>
+    <h2>The same recipe</h2>
+    <p><b>Total nurse staffing</b> means registered nurses (including the director of nursing and RNs with admin duties), licensed practical nurses (including those with admin duties), certified nurse aides, aides in training and medication aides.</p>
+    <p>Every rate is <b>total hours divided by total resident days</b>. We never average the averages, because that would let a 20-bed nursing home count as much as a 200-bed nursing home.</p>
+  </div>
+</div></section>
+
+<section id="totals" class="alt"><div class="wrap">
+  <h2>All 8 published state figures match</h2>
+  <p>"Matches" means our number, rounded to the same number of decimals as the published figure, is the same.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Measure</th><th class="n">Our number</th><th class="n">Published</th><th class="n">Difference</th><th>Source</th><th>Result</th></tr></thead>
+    <tbody id="targets"></tbody>
+  </table></div>
+  <p class="note">The weekday, weekend and agency figures are from NursingHomeClear. We don't have its home-by-home data, so we checked those at state level only. We count Saturday and Sunday as the weekend.</p>
+
+  <h3>Against LTCCC's own spreadsheet</h3>
+  <p>Here we rebuilt LTCCC's state totals from its home-by-home file, the same way its spreadsheet does, and kept four decimal places.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Measure</th><th class="n">Our number</th><th class="n">LTCCC file</th><th class="n">Difference</th></tr></thead>
+    <tbody id="ltccc"></tbody>
+  </table></div>
+</div></section>
+
+<section id="homes-check"><div class="wrap">
+  <h2>Every nursing home matched on its facility ID, with no differences</h2>
+  <div class="facts">
+    <div><b>1,146</b><span>nursing homes in our data</span></div>
+    <div><b>1,146</b><span>nursing homes in LTCCC's file</span></div>
+    <div><b>1,146</b><span>matched on CMS facility ID, none left over</span></div>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Measure</th><th class="n">Nursing homes compared</th><th class="n">Nursing homes with any difference</th><th class="n">Largest difference</th></tr></thead>
+    <tbody id="stats"></tbody>
+  </table></div>
+  <p class="note">A difference smaller than 0.000000001 isn't real. It's the last-digit rounding every computer makes when it adds up millions of decimal numbers, and it appears in the 12th decimal place or later.</p>
+
+  <h3>The 20 nursing homes with the "biggest" differences</h3>
+  <p>These top the list, but none of the differences is real, so the order is effectively random. The full list of 1,146 nursing homes is in the project's files.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Facility ID</th><th>Nursing home</th><th class="n">Our total hours per resident day</th><th class="n">LTCCC's</th><th class="n">Difference</th></tr></thead>
+    <tbody id="top"></tbody>
+  </table></div>
+</div></section>
+
+<section id="causes" class="alt"><div class="wrap">
+  <h2>What usually makes numbers differ, and why it didn't here</h2>
+  <ol class="causes">
+    <li><b>Different data releases.</b> CMS sometimes republishes a quarter with corrections. Because every nursing home matches, our download and LTCCC's file must come from the same release.</li>
+    <li><b>Different job categories.</b> For example, leaving out the director of nursing, or adding non-nurse staff. Both use the same eight categories.</li>
+    <li><b>Different resident counts.</b> For example, dividing by days reported instead of calendar days. Both divide the quarter's totals by its 91 calendar days.</li>
+    <li><b>Facility IDs damaged in a spreadsheet.</b> CMS facility IDs are six characters, and 23 California nursing homes have a letter in theirs. If IDs are treated as numbers, leading zeros are lost and those nursing homes stop matching. We keep IDs as text, and all 1,146 matched.</li>
+    <li><b>Removing unusual values.</b> We flag unusual days (for example, more than 12 nurse hours per resident) but never delete them. Our totals include those days and still match LTCCC's, so LTCCC's figures include them too.</li>
+  </ol>
+  <p><b>We didn't adjust any of our numbers to make them match.</b></p>
+</div></section>
+
+<footer id="sources"><div class="wrap">
+  <b>Sources</b>
+  <ul>
+    <li>CMS, Payroll Based Journal Daily Nurse Staffing, Q2 2026: <a href="https://data.cms.gov/quality-of-care/payroll-based-journal-daily-nurse-staffing">data.cms.gov</a>. California rows downloaded through the CMS data API.</li>
+    <li>LTCCC, Nursing Home Staffing Q2 2026: <a href="https://nursinghome411.org/data/staffing/q2-2026/">nursinghome411.org</a>, file <code>PBJ-Nurse-Q2-2026.xlsx</code> (SHA-256 002b0ae033d50335…).</li>
+    <li>NursingHomeClear: state figures for weekday and weekend hours, weekend drop and agency share.</li>
+  </ul>
+  <p>Produced by the Nursing Home Staffing Index. The code and the full home-by-home comparison are in the project's repository.</p>
+</div></footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row = (cells, cls) => '<tr>' + cells.map((c, i) => `<td${cls[i] ? ` class="${cls[i]}"` : ''}>${c}</td>`).join('') + '</tr>';
+
+const targets = [
+  ['Nursing homes reporting', '1,146', '1,146', '0', 'LTCCC, NursingHomeClear'],
+  ['Average residents per day', '101,137.9', 'about 101,138', '−0.1', 'LTCCC'],
+  ['Total nurse hours per resident day', '4.3885', '4.39', '−0.0015', 'LTCCC, NursingHomeClear'],
+  ['Registered nurse hours per resident day', '0.5975', '0.60', '−0.0025', 'LTCCC, NursingHomeClear'],
+  ['Weekday nurse hours per resident day', '4.5525', '4.55', '+0.0025', 'NursingHomeClear'],
+  ['Weekend nurse hours per resident day', '3.9778', '3.98', '−0.0022', 'NursingHomeClear'],
+  ['Weekend drop', '12.62%', '13%', '−0.38 points', 'NursingHomeClear'],
+  ['Agency (contract) share of nurse hours', '2.203%', '2.2%', '+0.003 points', 'NursingHomeClear'],
+];
+document.getElementById('targets').innerHTML = targets.map(t =>
+  row([...t.map(esc), '<span class="ok">Matches</span>'], ['', 'n', 'n', 'n', '', ''])).join('');
+
+const ltccc = [
+  ['Nursing homes', '1,146', '1,146'],
+  ['Average residents per day', '101,137.9', '101,137.9'],
+  ['Total nurse hours per resident day', '4.3885', '4.3885'],
+  ['RN hours per resident day', '0.5975', '0.5975'],
+  ['Hands-on nurse hours per resident day (excluding director and admin nurses)', '4.1156', '4.1156'],
+  ['Agency (contract) share', '2.203%', '2.203%'],
+];
+document.getElementById('ltccc').innerHTML = ltccc.map(t =>
+  row([...t.map(esc), '0'], ['', 'n', 'n', 'n'])).join('');
+
+const stats = [
+  ['Average residents per day', '0'],
+  ['Total nurse hours per day', '< 0.000000001'],
+  ['Total nurse hours per resident day', '< 0.000000001'],
+  ['RN hours per resident day', '< 0.000000001'],
+  ['Hands-on nurse hours per resident day', '< 0.000000001'],
+  ['Contract (agency) share of nurse hours', '< 0.000000001'],
+];
+document.getElementById('stats').innerHTML = stats.map(([m, d]) =>
+  row([esc(m), '1,146', '0', esc(d)], ['', 'n', 'n', 'n'])).join('');
+
+const top = [
+  ["555069","WESTERN CONVALESCENT HOSPITAL",5.5332],
+  ["555879","ALL SAINT'S MAUBERT",7.9170],
+  ["055104","SUNSET MANOR CONV HOSP",4.4724],
+  ["055169","JEWISH HOME & REHAB CENTER D/P SNF",5.0509],
+  ["056388","PARADISE VALLEY HEALTH CARE",5.1183],
+  ["05A364","VILLA SIENA",5.6480],
+  ["555255","EAST LOS ANGELES DOCTORS HOSP",8.4585],
+  ["555268","SPRING LAKE VILLAGE",5.2072],
+  ["555363","LINCOLN GLEN SKILLED NURSING",4.8837],
+  ["555427","OCEAN VIEW POST ACUTE",4.1894],
+  ["555441","MEMORIAL HOSPITAL OF GARDENA D/P SNF",9.5462],
+  ["555516","JEROLD PHELPS COMM HOSP SNF",9.3569],
+  ["555610","EMANATE HEALTH INTER-COMMUNITY HOSPITAL- D/P SNF",7.2613],
+  ["555742","DESERT MOUNTAIN CARE CENTER",5.3489],
+  ["555792","SUNNYVALE POST-ACUTE CENTER",4.0063],
+  ["555885","SHERMAN OAKS HOSPITAL SNF DP",8.8219],
+  ["555928","RIDGEVIEW SKILLED NURSING FACILITY",5.3523],
+  ["055892","BERKELEY PINES SKILLED NURSING CENTER",3.8263],
+  ["555240","TURLOCK NURSING AND REHABILITATION CENTER",3.9488],
+  ["055042","ALTA VISTA HEALTHCARE & WELLNESS CENTRE",4.0859],
+];
+document.getElementById('top').innerHTML = top.map(([id, name, v]) =>
+  row([`<code>${esc(id)}</code>`, esc(name), v.toFixed(4), v.toFixed(4), '< 0.000000001'],
+      ['', '', 'n', 'n', 'n'])).join('');
+
+const TOTAL = 1146, ALPHA = 23;
+document.getElementById('homes').innerHTML =
+  Array.from({length: TOTAL}, (_, i) => i < ALPHA ? '<i class="alpha"></i>' : '<i></i>').join('');
+}
+</script>
+</body>
+</html>

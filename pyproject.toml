@@ -1,0 +1,26 @@
+[project]
+name = "nhindex"
+version = "0.1.0"
+description = "Nursing Home Staffing Index: data pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=2.0.1",
+    "matplotlib>=3.11.2",
+    "openpyxl>=3.1.5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+nhindex = "nhindex.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nhindex"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

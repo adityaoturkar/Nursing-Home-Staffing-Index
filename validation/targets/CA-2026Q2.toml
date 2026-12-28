@@ -1,0 +1,81 @@
+# Published California figures for Q2 2026 (April–June 2026), used to check
+# our numbers. Entered by hand from the sources named below.
+state = "CA"
+quarter = "2026Q2"
+
+[sources.LTCCC]
+name = "Long Term Care Community Coalition, Nursing Home Staffing Q2 2026"
+url = "https://nursinghome411.org/data/staffing/q2-2026/"
+file_url = "https://nursinghome411.org/wp-content/uploads/2026/11/PBJ-Nurse-Q2-2026.xlsx"
+
+[sources.NursingHomeClear]
+name = "NursingHomeClear"
+
+# measure: one of the keys produced by nhindex.validate.state_measures.
+# unit: "count", "hprd" (hours per resident day), or "share" (0.13 = 13%).
+# decimals: how precisely the source publishes the figure.
+
+[[target]]
+measure = "nursing_homes"
+label = "Nursing homes reporting"
+value = 1146
+unit = "count"
+decimals = 0
+source = "LTCCC, NursingHomeClear"
+
+[[target]]
+measure = "avg_residents"
+label = "Average residents per day"
+value = 101138
+unit = "count"
+decimals = 0
+approximate = true
+source = "LTCCC"
+
+[[target]]
+measure = "total_hprd"
+label = "Total nurse hours per resident day"
+value = 4.39
+unit = "hprd"
+decimals = 2
+source = "LTCCC, NursingHomeClear"
+
+[[target]]
+measure = "rn_hprd"
+label = "Registered nurse hours per resident day"
+value = 0.60
+unit = "hprd"
+decimals = 2
+source = "LTCCC, NursingHomeClear"
+
+[[target]]
+measure = "weekday_hprd"
+label = "Weekday nurse hours per resident day"
+value = 4.55
+unit = "hprd"
+decimals = 2
+source = "NursingHomeClear"
+
+[[target]]
+measure = "weekend_hprd"
+label = "Weekend nurse hours per resident day"
+value = 3.98
+unit = "hprd"
+decimals = 2
+source = "NursingHomeClear"
+
+[[target]]
+measure = "weekend_drop"
+label = "Weekend drop"
+value = 0.13
+unit = "share"
+decimals = 0
+source = "NursingHomeClear"
+
+[[target]]
+measure = "agency_share"
+label = "Agency (contract) share of nurse hours"
+value = 0.022
+unit = "share"
+decimals = 1
+source = "NursingHomeClear"
