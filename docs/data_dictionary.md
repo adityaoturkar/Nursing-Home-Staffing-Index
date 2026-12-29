@@ -13,7 +13,7 @@ The database has these tables:
 | `pbj_daily` | The same rows with proper types, plus calculated totals and flags | one nursing home on one day |
 | `provider_info` | CMS Provider Information, every value kept as text | one nursing home |
 | `state_fips` | A lookup from state abbreviation to its 2-digit FIPS code | one state |
-| `ltccc_nurse` | LTCCC's published facility figures, used only to check our numbers | one nursing home in one quarter |
+| `ltccc_nurse` | LTCCC's published facility figures, used only to check my numbers | one nursing home in one quarter |
 | `county_rucc` | USDA Rural-Urban Continuum Codes 2023, every US county | one county |
 | `signals` | The four signals for counties, rural and urban groups and the state, for every variant | one area in one quarter, per variant |
 | `home_quarter_signals` | Each nursing home's sums behind the signals, and whether it was included | one nursing home in one quarter, per variant |
@@ -50,7 +50,7 @@ Each staff category has three columns:
 
 Total = employee + contract. All hours are the hours staff were paid to work that day.
 
-| CMS column | CMS definition | Our group |
+| CMS column | CMS definition | My group |
 |---|---|---|
 | `Hrs_RNDON` | Total Hours for RN Director of Nursing | RN, admin |
 | `Hrs_RNDON_emp` | Employee Hours for RN Director of Nursing | |
@@ -79,7 +79,7 @@ Total = employee + contract. All hours are the hours staff were paid to work tha
 
 Abbreviations: **RN** registered nurse; **LPN** licensed practical nurse; **CNA** certified nurse aide; **DON** director of nursing.
 
-The CMS dictionary also lists a field `incomplete` ("(0/1) Provider has incomplete staffing data"). It is not in the quarterly files we download, so it is not in our database.
+The CMS dictionary also lists a field `incomplete` ("(0/1) Provider has incomplete staffing data"). It is not in the quarterly files I download, so it is not in my database.
 
 ---
 
@@ -125,7 +125,7 @@ Open question: aides in training (`Hrs_NAtrn`) are counted as hands-on, followin
 
 Flags mark unusual days. **No row is ever deleted or changed because of a flag.** Each flag is true or false. Where a flag divides by census, that is hours per resident day (HPRD) for that one day.
 
-The HPRD limits come from the limits CMS uses to leave out extreme values from its staffing ratings. CMS applies them to a whole quarter; we apply them to each day, and only to mark the day.
+The HPRD limits come from the limits CMS uses to leave out extreme values from its staffing ratings. CMS applies them to a whole quarter; I apply them to each day, and only to mark the day.
 
 | Field | True when | Why it matters |
 |---|---|---|
@@ -163,7 +163,7 @@ A **resident day** is one resident on one day. A nursing home's resident days fo
 | Weekend drop | How much lower weekend staffing is than weekday staffing, as a share of weekday staffing | `1 − weekend HPRD / weekday HPRD` |
 | Agency share | Share of nurse hours worked by contract (agency) staff | `sum(nurse_with_admin_hours_ctr) / sum(nurse_with_admin_hours)` |
 
-Calendar days in a quarter are 90, 91 or 92 (91 for Q2). LTCCC divides by these too, which is why our per-nursing-home figures match theirs.
+Calendar days in a quarter are 90, 91 or 92 (91 for Q2). LTCCC divides by these too, which is why my per-nursing-home figures match theirs.
 
 ### The four signals (`signals` table)
 
@@ -214,17 +214,17 @@ Rural and urban come from `county_rucc`: **rural** = codes 4–9 (nonmetro), **u
 
 Source: *Nursing Home Care Compare and Provider Data Catalog Consolidated Data Dictionary*, CMS, updated November 2026, Table 2. Definitions are quoted exactly.
 
-The `provider_info` table keeps every column of the CMS file, as text, under its original column name, plus one added column, `provnum`. The pipeline currently uses Provider Information only to check that PBJ nursing homes match CMS's list of active nursing homes. The table below covers the columns we use or will use for cross-checks; the CMS dictionary (Table 2) defines all the others.
+The `provider_info` table keeps every column of the CMS file, as text, under its original column name, plus one added column, `provnum`. The pipeline currently uses Provider Information only to check that PBJ nursing homes match CMS's list of active nursing homes. The table below covers the columns I use or will use for cross-checks; the CMS dictionary (Table 2) defines all the others.
 
-| Column | CMS definition | CMS type | Our notes |
+| Column | CMS definition | CMS type | My notes |
 |---|---|---|---|
-| `provnum` | (added by us) | | A copy of `CMS Certification Number (CCN)`, named to match PBJ for joining |
+| `provnum` | (added by me) | | A copy of `CMS Certification Number (CCN)`, named to match PBJ for joining |
 | `CMS Certification Number (CCN)` | CMS Certification Number (CCN) | Text (6) | Same identifier as PBJ's `PROVNUM` |
 | `Provider Name` | Provider Name | Text | |
 | `City/Town` | Provider City/Town | Text | |
 | `State` | Provider State – postal abbreviation | Text (2) | The only filter applied when loading |
 | `ZIP Code` | Provider Zip Code | Numeric | |
-| `Provider SSA County Code` | SSA county code | Numeric | A Social Security Administration code, **not** a FIPS code. We use the PBJ county FIPS instead. |
+| `Provider SSA County Code` | SSA county code | Numeric | A Social Security Administration code, **not** a FIPS code. I use the PBJ county FIPS instead. |
 | `County/Parish` | Provider County/Parish Name | Text | |
 | `Urban` | Urban/Rural flag: Y=Urban; N=Rural. Urban is defined by a non-missing CBSA (core-based statistical area) code or a MSA (metropolitan statistical area) code > 0. | Y/N | |
 | `Ownership Type` | Nature of organization that operates a provider of services | Text | |
@@ -237,8 +237,8 @@ The `provider_info` table keeps every column of the CMS file, as text, under its
 | `Reported LPN Staffing Hours per Resident per Day` | Reported LPN Staffing - Hours per Resident per Day | Numeric | |
 | `Reported RN Staffing Hours per Resident per Day` | Reported RN Staffing - Hours per Resident per Day | Numeric | |
 | `Reported Licensed Staffing Hours per Resident per Day` | Reported Licensed Staffing - Hours per Resident per Day (RN + LPN) | Numeric | |
-| `Reported Total Nurse Staffing Hours per Resident per Day` | Reported Total Nurse Staffing - Hours per Resident per Day (Aide+LPN+RN) | Numeric | CMS's own version of our total nurse HPRD |
-| `Total number of nurse staff hours per resident per day on the weekend` | Total number of nurse staff hours on the weekend - Hours per resident per day | Numeric | CMS's own version of our weekend HPRD |
+| `Reported Total Nurse Staffing Hours per Resident per Day` | Reported Total Nurse Staffing - Hours per Resident per Day (Aide+LPN+RN) | Numeric | CMS's own version of my total nurse HPRD |
+| `Total number of nurse staff hours per resident per day on the weekend` | Total number of nurse staff hours on the weekend - Hours per resident per day | Numeric | CMS's own version of my weekend HPRD |
 | `Registered Nurse hours per resident per day on the weekend` | Registered Nurse hours on the weekend - Hours per resident per day | Numeric | |
 | `Total nursing staff turnover` | Total nursing staff turnover | Numeric | |
 | `Registered Nurse turnover` | Registered Nurse turnover | Numeric | |
@@ -252,13 +252,13 @@ Note: CMS calculates the "Reported" staffing figures with its own rules. They ma
 
 ## 6. `ltccc_nurse` (validation only)
 
-Facility figures published by the Long Term Care Community Coalition (LTCCC), read from the "Nurse" sheet of `PBJ-Nurse-Q2-2026.xlsx`. They are used only to check our numbers and never feed the index. The definitions are LTCCC's column headers; LTCCC works out each figure from the same CMS PBJ data.
+Facility figures published by the Long Term Care Community Coalition (LTCCC), read from the "Nurse" sheet of `PBJ-Nurse-Q2-2026.xlsx`. They are used only to check my numbers and never feed the index. The definitions are LTCCC's column headers; LTCCC works out each figure from the same CMS PBJ data.
 
 | Field | LTCCC column | Definition |
 |---|---|---|
-| `quarter` | (added by us) | The quarter the file covers, for example `2026Q2` |
-| `provnum` | `PROVNUM` | CMS Certification Number. If Excel stored it as a number, we pad it back to 6 digits |
-| `provnum_was_number` | (added by us) | True if the ID had been stored as a number and was padded |
+| `quarter` | (added by me) | The quarter the file covers, for example `2026Q2` |
+| `provnum` | `PROVNUM` | CMS Certification Number. If Excel stored it as a number, I pad it back to 6 digits |
+| `provnum_was_number` | (added by me) | True if the ID had been stored as a number and was padded |
 | `state` | `State` | State abbreviation |
 | `provname` | `PROVNAME` | Provider name |
 | `census` | `MDScensus` | Average residents per day over the quarter's calendar days |
@@ -273,7 +273,7 @@ Facility figures published by the Long Term Care Community Coalition (LTCCC), re
 
 ### Validation file `docs/validation/ltccc-CA-2026Q2.csv`
 
-One row per nursing home. For each measure there are three columns: `ours_<measure>`, `ltccc_<measure>` and `diff_<measure>` (= ours − LTCCC). The measures are `census`, `total_hours`, `total_hprd`, `rn_hprd`, `care_hprd` and `contract_share`, defined as in section 3. `flagged_days` is the number of the nursing home's days with `flag_any` true.
+One row per nursing home. For each measure there are three columns: `ours_<measure>`, `ltccc_<measure>` and `diff_<measure>` (= mine − LTCCC). The measures are `census`, `total_hours`, `total_hprd`, `rn_hprd`, `care_hprd` and `contract_share`, defined as in section 3. `flagged_days` is the number of the nursing home's days with `flag_any` true.
 
 ---
 
@@ -288,7 +288,7 @@ Source: USDA Economic Research Service, *Rural-Urban Continuum Codes 2023*. Colu
 | `rucc_2023` | `RUCC_2023` | Rural-Urban Continuum Code, 1 (metro, 1 million people or more) to 9 (nonmetro, under 5,000 urban population, not next to a metro area) |
 | `rucc_description` | `Description` | USDA's description of the code |
 | `population_2020` | `Population_2020` | 2020 Census population |
-| `rural` | (added by us) | True for codes 4–9 (nonmetro) |
+| `rural` | (added by me) | True for codes 4–9 (nonmetro) |
 
 ---
 

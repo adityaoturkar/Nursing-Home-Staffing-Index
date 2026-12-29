@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data and citation · Nursing Home Staffing Index</title>
+<link rel="stylesheet" href="assets/style.css">
+<!-- Visitor counts: off in this local build (set ANALYTICS_URL). -->
+</head>
+<body>
+<div class="banner">Version 1</div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Nursing Home Staffing Index</a>
+  <nav><a href="index.html">Overview</a><a href="method.html">Method</a><a href="data.html" aria-current=page>Data and citation</a></nav>
+</div></header>
+<main>
+
+<section class="hero small"><div class="wrap">
+  <h1>Data and citation</h1>
+  <p class="lede">The figures on this site, free to download and reuse.</p>
+</div></section>
+<section><div class="wrap">
+  <h2>Download</h2>
+  <ul><li><a href="downloads/signals-CA.csv" download data-goatcounter-click="download-signals-CA.csv">signals-CA.csv</a> (71 KB) · all four signals for every county, rural and urban counties and California, 8 quarters</li></ul>
+  <p>Counties with fewer than 3 included NHs have no values in the county rows,
+  the same as on the site. Their NHs are in the state and rural or urban rows.</p>
+  <details><summary>Columns</summary><table><tbody>
+  <tr><td><code>level</code></td><td><code>county</code>, <code>rural_urban</code> or <code>state</code></td></tr>
+  <tr><td><code>geo_id</code>, <code>geo_name</code></td><td>5-digit county code and name; <code>rural</code> or <code>urban</code>; or the state</td></tr>
+  <tr><td><code>quarter</code></td><td>Calendar quarter, for example 2026Q2 = April–June 2026</td></tr>
+  <tr><td><code>incomplete_quarter</code></td><td>True for 2025Q4</td></tr>
+  <tr><td><code>nursing_homes</code></td><td>NHs included in the figures</td></tr>
+  <tr><td><code>nursing_homes_left_out</code></td><td>NHs left out for missing more than 10% of days</td></tr>
+  <tr><td><code>hands_on_hprd</code></td><td>Hands-on nursing hours per resident day</td></tr>
+  <tr><td><code>weekend_drop</code></td><td>1 − weekend HPRD ÷ weekday HPRD (hands-on staff)</td></tr>
+  <tr><td><code>weekend_drop_all_staff</code></td><td>The same with all nurse staff, for comparison</td></tr>
+  <tr><td><code>agency_share</code></td><td>Contract hours ÷ all hands-on hours</td></tr>
+  <tr><td><code>bad_day_share</code></td><td>Share of counted NH-days more than 20% below the NH's own average</td></tr>
+  <tr><td><code>hprd_trend</code></td><td>Change in HPRD since the same quarter a year earlier, NHs in both quarters</td></tr>
+  <tr><td><code>weekend_drop_rank</code>, <code>agency_share_rank</code></td><td>County rank, 1 = highest (April–June 2026 only)</td></tr>
+  </tbody></table></details>
+</div></section>
+<section id="cite" class="alt"><div class="wrap">
+  <h2>How to cite</h2>
+  <p class="cite">Aditya Oturkar. 2026. <i>Nursing Home Staffing Index: California, Version 1.</i>
+  Data: CMS Payroll Based Journal, July–September 2024 to April–June 2026.
+  <span class="fill">TO FILL IN: site address</span>. <span class="fill">TO FILL IN: Zenodo DOI (made from the GitHub release)</span>.</p>
+</div></section>
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p>Questions, corrections or uses of the index: <span class="fill">TO FILL IN: contact link</span></p>
+  <p class="note">This site sets no cookies and loads nothing from other sites.
+  Visitor and download counting is not switched on yet.</p>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+  <p>Nursing Home Staffing Index, California. Built by Aditya Oturkar from public federal data.
+  Version 1</p>
+  <p><a href="method.html#report-error">Report an error</a> ·
+  <a href="data.html#cite">How to cite</a> ·
+  <a href="data.html#contact">Contact</a></p>
+</div></footer>
+</body>
+</html>

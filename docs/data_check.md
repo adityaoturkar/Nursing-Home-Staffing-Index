@@ -85,11 +85,11 @@ Counted: rn: Hrs_RNDON, Hrs_RNadmin, Hrs_RN; lpn: Hrs_LPNadmin, Hrs_LPN; aide: H
 
 | state | role_group | column_name | hours | pct_of_nurse_hours | pct_contract |
 |---|---|---|---|---|---|
-| CA | rn | Hrs_RN | 32,085,725 | 10.2 | 1.9 |
 | CA | rn | Hrs_RNDON | 4,167,197 | 1.3 | 0.9 |
 | CA | rn | Hrs_RNadmin | 4,529,534 | 1.4 | 2.2 |
-| CA | lpn | Hrs_LPNadmin | 9,601,651 | 3.1 | 0.4 |
+| CA | rn | Hrs_RN | 32,085,725 | 10.2 | 1.9 |
 | CA | lpn | Hrs_LPN | 75,597,775 | 24.0 | 2.2 |
-| CA | aide | Hrs_NAtrn | 1,156,971 | 0.4 | 0.0 |
+| CA | lpn | Hrs_LPNadmin | 9,601,651 | 3.1 | 0.4 |
 | CA | aide | Hrs_CNA | 187,348,045 | 59.6 | 3.1 |
+| CA | aide | Hrs_NAtrn | 1,156,971 | 0.4 | 0.0 |
 | CA | aide | Hrs_MedAide | 33,421 | 0.0 | 3.0 |

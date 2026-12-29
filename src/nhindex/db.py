@@ -23,7 +23,7 @@ from .settings import STATE_FIPS, sql_list
 #
 # These are the 8 nursing job categories CMS itself adds up for "total nurse
 # staffing" on Care Compare. Each has a total column (Hrs_X) plus an employee
-# (_emp) and contract (_ctr) split. We add the totals only: adding _emp and
+# (_emp) and contract (_ctr) split. I add the totals only: adding _emp and
 # _ctr as well would count every hour twice. The _ctr columns are kept for the
 # later "agency use" signal.
 # ---------------------------------------------------------------------------
@@ -53,7 +53,7 @@ HANDS_ON_COLUMNS = [c for cols in HANDS_ON_GROUPS.values() for c in cols]
 ALL_HOUR_COLUMNS = [f"{c}{s}" for c in NURSE_HOUR_COLUMNS for s in ("", "_emp", "_ctr")]
 
 # Extreme-value thresholds, in hours per resident per day (HPRD). CMS drops
-# facility-quarters outside these ranges from its staffing ratings; we only
+# facility-quarters outside these ranges from its staffing ratings; I only
 # flag them, at the daily level.
 HPRD_HIGH = 12.0
 HPRD_LOW = 1.5

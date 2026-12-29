@@ -1,15 +1,15 @@
-# Do our numbers match? California, Q2 2026 (April–June 2026)
+# Do my numbers match? California, Q2 2026 (April–June 2026)
 
-*Checked December 27, 2026. Part of the Nursing Home Staffing Index.*
+*Checked December 28, 2026. Part of the Nursing Home Staffing Index.*
 
 Before we publish anything about nursing home staffing, we check our numbers
 against other groups that analyze the same federal data. If two independent
 teams start from the same raw files and get the same answers, readers can
 trust that the data was downloaded and added up correctly.
 
-**Every one of the 1,146 California nursing homes matches LTCCC exactly.** Our state totals also match every published figure we checked.
+**Every one of the 1,146 California nursing homes matches LTCCC exactly.** My state totals also match every published figure I checked.
 
-## What we compared
+## What I compared
 
 - **Our numbers** come from the Centers for Medicare & Medicaid Services
   (CMS) Payroll Based Journal (PBJ): the hours that nursing staff are paid to
@@ -111,7 +111,7 @@ decimal numbers, and it changes in the 12th decimal place or later.
 
 These are the nursing homes at the top of the list, but none of the differences is real: the largest is in the 12th decimal place or later. The order of this list is effectively random.
 
-## 4. What could cause differences, and why we saw none
+## 4. What could cause differences, and why I saw none
 
 Differences between two analyses of PBJ data usually come from one of these:
 

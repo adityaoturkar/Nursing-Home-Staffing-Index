@@ -228,9 +228,13 @@ data/
 # macOS
 .DS_Store
 
-# Claude Code conversation exports (can hold private details)
+# Conversation exports can hold private details: they are kept outside the project,
+# and the export script stays out of git
 transcripts/
 scripts/export_transcript.py
 
 # Excel lock files (created while a spreadsheet is open)
 ~$*
+
+# The website's published downloads are generated files, but belong in the repo
+!site/downloads/

@@ -1,0 +1,57 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);
+--slate:light-dark(#4a5563,#a7b0bb);--line:light-dark(#dde2e8,#2a323b);--soft:light-dark(#f4f6f8,#171d23);
+--yel:#ffd84a;--on-yel:#101418}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.banner{background:var(--yel);color:var(--on-yel);font-size:14px;font-weight:700;text-align:center;padding:6px 12px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;padding-block:12px}
+.brand{font-weight:800;text-decoration:none}
+header nav{display:flex;gap:16px;font-size:15px}
+header nav a{text-decoration:none;color:var(--slate)}header nav a[aria-current]{color:var(--ink);font-weight:700}
+section{padding:36px 0;border-bottom:1px solid var(--line)}section.alt{background:var(--soft)}
+.hero{padding:40px 0}.hero.small{padding:28px 0}
+.kicker{font-size:14px;font-weight:700;color:var(--slate);margin:0 0 8px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0 0 18px;max-width:24ch}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+h3{font-size:18px;margin:26px 0 6px}
+p,li{max-width:70ch}
+.lede{font-size:19px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 18px;max-width:640px}
+.pair div{border-top:4px solid var(--ink);padding-top:10px}
+.pair div:first-child{border-color:#f47230}.pair div:last-child{border-color:#257de0}
+.pair b{display:block;font-size:clamp(40px,9vw,60px);line-height:1;font-weight:800;letter-spacing:-.02em}
+.pair span{display:block;font-size:15px;color:var(--slate);margin-top:6px}
+.plabel{font-size:16px;margin:18px 0 0;color:var(--slate)}
+.flag{font-size:14px;margin:10px 0 0;border-left:4px solid var(--yel);padding-left:10px}
+.caveat{background:var(--soft);border-left:4px solid var(--yel);padding:12px 14px}
+.chart{width:100%;max-width:560px;height:auto;display:block;margin:12px 0}
+.chart .grid{stroke:var(--line)}.chart .band{fill:var(--soft)}
+.chart .tick{fill:var(--slate);font-size:11px}.chart .end{fill:var(--ink);font-size:13px;font-weight:700}.chart .endv{fill:var(--slate);font-size:12px}
+.chart .hit{fill:transparent}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--slate);font-size:13.5px}td.n,th.n{text-align:right}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700}
+.note{font-size:14px;color:var(--slate)}
+input[type=search]{width:100%;max-width:420px;font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+.counties{list-style:none;padding:0;columns:4 150px;margin-top:16px}
+.counties li{padding:4px 0;break-inside:avoid}.counties span{color:var(--slate);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px}
+.card h3{margin:0 0 4px}.card .desc{font-size:14.5px;color:var(--slate);margin:0 0 12px}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vals b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.vals span{font-size:13.5px;color:var(--slate)}
+.vals div:last-child b{color:var(--slate)}
+.rank{font-size:14px;margin:10px 0 0}
+.callout{border-left:4px solid var(--yel);background:var(--soft);padding:4px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;font-weight:700}
+.fill{background:#ffe1e1;color:#7a0000;padding:0 4px;font-weight:700}
+.fill-box{border:2px dashed #c00;padding:14px;color:light-dark(#7a0000,#ffb3b3)}
+.cite{font-size:16px;background:var(--bg);border:1px solid var(--line);padding:12px}
+.sr{position:absolute;left:-9999px}
+footer{padding:24px 0 40px;font-size:14px;color:var(--slate)}
+@media(max-width:600px){body{font-size:16px}.vals b{font-size:24px}table{font-size:14px}th,td{padding:6px 4px}}

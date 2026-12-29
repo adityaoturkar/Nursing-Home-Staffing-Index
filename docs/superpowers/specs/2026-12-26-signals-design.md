@@ -1,4 +1,4 @@
-# Design: the four staffing-strain signals (California v1)
+# Design: the four staffing signals (California v1)
 
 *December 26, 2026. Status: rules approved by the user; signals calculated as a preview (`docs/analysis/signals-CA.md`).*
 

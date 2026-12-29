@@ -1,11 +1,11 @@
 """Download rows for the configured states from CMS, as raw CSV files.
 
-PBJ: for each state and quarter we ask the data.cms.gov API for that state's
+PBJ: for each state and quarter I ask the data.cms.gov API for that state's
 rows only, 5,000 rows a page, and check the total against the API's own row
 count before saving. Every value is saved exactly as text, so nothing (such
 as leading zeros) is lost.
 
-Provider Information: the national file is small (~9 MB), so we save it
+Provider Information: the national file is small (~9 MB), so I save it
 whole; the load step keeps the configured states.
 """
 

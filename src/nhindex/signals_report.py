@@ -519,7 +519,7 @@ include every NH, including those in counties too small to show.
 
 """
 
-    return f"""# Staffing-strain signals: {state}, preview
+    return f"""# Staffing signals: {state}, preview
 
 *Calculated {date.today():%B %d, %Y}. Not yet published: for review before the site is
 built. NH = nursing home.*

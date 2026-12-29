@@ -28,7 +28,7 @@ def fmt(value, unit: str, decimals: int) -> str:
 
 
 def target_status(ours: float, t: dict) -> tuple[str, float]:
-    """Does our number round to the published figure?"""
+    """Does my number round to the published figure?"""
     scale = 100 if t["unit"] == "share" else 1
     d = t["decimals"]
     diff = ours * scale - t["value"] * scale
@@ -103,7 +103,7 @@ def render(con, quarter: str, state: str, ltccc_file: Path, targets: dict | None
                           "WHERE quarter = ?", [quarter]).fetchone()[0]
     pct_note = ("\n**A note on LTCCC's file:** its agency (contract) share column is written "
                 "as a percentage in this file (3.87 for 3.87%), not as a fraction (0.0387) "
-                "as in other quarters. We read it as a percentage before comparing. Our own "
+                "as in other quarters. I read it as a percentage before comparing. My own "
                 "numbers are unchanged.\n" if was_pct else "")
     n_ok = sum(r["Result"] == "Matches" for r in all_targets)
 
@@ -142,7 +142,7 @@ def render(con, quarter: str, state: str, ltccc_file: Path, targets: dict | None
         verdict = (f"**Every one of the {match['matched']:,} {name} nursing homes matches "
                    "LTCCC exactly.**")
         if all_targets and n_ok == len(all_targets):
-            verdict += " Our state totals also match every published figure we checked."
+            verdict += " My state totals also match every published figure I checked."
     else:
         verdict = ("**Some nursing homes differ from LTCCC.** See the table of the largest "
                    "differences below.")
@@ -163,7 +163,7 @@ from NursingHomeClear; we do not have its nursing-home-level data, so those are
 checked at state level only. We count Saturday and Sunday as the weekend.
 """
 
-    return f"""# Do our numbers match? {name}, {qt}
+    return f"""# Do my numbers match? {name}, {qt}
 
 *Checked {date.today():%B %-d, %Y}. Part of the Nursing Home Staffing Index.*
 
@@ -174,7 +174,7 @@ trust that the data was downloaded and added up correctly.
 
 {verdict}
 
-## What we compared
+## What I compared
 
 - **Our numbers** come from the Centers for Medicare & Medicaid Services
   (CMS) Payroll Based Journal (PBJ): the hours that nursing staff are paid to
@@ -220,7 +220,7 @@ decimal numbers, and it changes in the 12th decimal place or later.
 
 {"These are the nursing homes at the top of the list, but none of the differences is real: the largest is in the 12th decimal place or later. The order of this list is effectively random." if all_exact else ""}
 
-## {4 if all_targets else 3}. What could cause differences, and why we saw none
+## {4 if all_targets else 3}. What could cause differences, and why I saw none
 
 Differences between two analyses of PBJ data usually come from one of these:
 

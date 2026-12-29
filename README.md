@@ -4,11 +4,11 @@
 
 **Nursing Home Staffing Index**: a national index, starting with California in version 1 (v1).
 
-**The problem:** Nursing homes report their staffing to the federal government every day, but the raw files run to over a million rows a quarter. Existing reports focus mainly on staffing levels. It is harder to see where staffing is under strain, and whether that is getting better or worse.
+**The problem:** Nursing homes report their staffing to the federal government every day, but the raw files run to over a million rows a quarter. Existing reports focus mainly on staffing levels. It is harder to see where staffing falls short, and whether that is getting better or worse.
 
 **Who it's for:** Families, journalists, researchers, resident advocates and policymakers who want a clear local picture without having to work with raw data.
 
-**What it measures:** The index uses public payroll data from the Centers for Medicare & Medicaid Services (CMS) to compare counties on four signs of staffing strain:
+**What it measures:** The index uses public payroll data from the Centers for Medicare & Medicaid Services (CMS) to compare counties on four staffing warning signs:
  - **Weekend drop** (lead signal): how far hands-on staffing falls on weekends compared with weekdays
  - **Agency use:** the share of hands-on nursing hours worked by contract (agency) staff
  - **Bad days** (supporting): the share of days when a nursing home (NH) falls more than 20% below its own average level for the quarter
@@ -20,7 +20,7 @@
 
 The index does not rate individual nursing homes or show whether any of them broke a rule. It is free, and its method and code are public.
 
-**TLDR:** A free public index that shows where nursing home staffing in the US is under the most strain, county by county, using federal payroll data. Version 1 starts with California.
+**TLDR:** A free public index that shows where nursing home staffing in the US falls short most often, county by county, using federal payroll data. Version 1 starts with California.
 
 **Reference:** I check my numbers against the Long Term Care Community Coalition (LTCCC), which publishes the same CMS data for each state.
 
@@ -107,6 +107,11 @@ uv run nhindex signals --no-save  # while the database is open in the DuckDB vie
 
 # Stress-test the rural vs urban findings -> docs/analysis/rural-agency-check-CA.md
 uv run python scripts/rural_agency_check.py   # after `nhindex signals` has saved its tables
+
+# The website -> site/ (local; nothing is published)
+uv run python scripts/build_site.py    # after `nhindex signals` has saved its tables
+uv run python scripts/check_site.py    # recalculates every number on the site from the database
+open site/index.html
 ```
 
 ## Browsing the data

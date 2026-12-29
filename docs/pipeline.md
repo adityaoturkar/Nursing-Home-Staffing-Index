@@ -42,20 +42,20 @@ code reads the catalog and picks the 8 most recent complete quarters, so it
 moves forward on its own when CMS adds a quarter.
 
 Some quarters list two API links: a rolling "latest" link and the quarter's
-own link. We use the one that matches the published CSV file, so we always
-know exactly which release we have.
+own link. I use the one that matches the published CSV file, so I always
+know exactly which release I have.
 
 ## Step 2: Download the configured states (`download.py`)
 
 The national PBJ files are about 240 MB per quarter. Instead of downloading
-those, we ask the CMS API for one state's rows at a time, 5,000 rows per
+those, I ask the CMS API for one state's rows at a time, 5,000 rows per
 request. Each state and quarter is saved as its own file, for example
 `pbj_nurse_CA_2026Q2.csv`. Files already downloaded are skipped, so adding
 states later only downloads the new ones.
 
-- **Row count check:** we ask the API how many rows the state has in each
-  quarter, and stop with an error if we did not receive exactly that many.
-- **State check:** we stop if any row is from a different state.
+- **Row count check:** I ask the API how many rows the state has in each
+  quarter, and stop with an error if I did not receive exactly that many.
+- **State check:** I stop if any row is from a different state.
 - **Everything saved as text:** each value is saved exactly as CMS sent it.
   Nothing is converted to a number at this stage. That is how leading zeros
   survive (provider `055001` stays `055001`, not `55001`).
@@ -63,7 +63,7 @@ states later only downloads the new ones.
   came from, when it was downloaded, and a fingerprint (SHA-256) of each file.
   New downloads are added to it; earlier entries are kept.
 
-Provider Information is one small national file (about 9 MB). We save it
+Provider Information is one small national file (about 9 MB). I save it
 whole and keep the configured states in the next step.
 
 ## Step 3: Build the database (`db.py`)
@@ -84,20 +84,20 @@ those quarters, so no state is quietly compared over a different period.
 What the cleaning step does:
 
 - **PROVNUM stays text.** It is an ID, not a number, so it is never converted.
-- **County code.** PBJ gives a 3-digit county code (`037`). We add the row's
+- **County code.** PBJ gives a 3-digit county code (`037`). I add the row's
   own 2-digit state code in front to get the standard 5-digit county code
   (for example `06` + `037` = `06037`, Los Angeles, California). Short codes
   are padded with zeros first (`37` becomes `037`).
 - **Dates and numbers.** The date text (`20260401`) becomes a real date.
   Census and hours become numbers. A value that cannot be read becomes empty
   and is flagged; the row is not dropped.
-- **Nurse hours.** We add up RN, LPN and aide hours (see below).
+- **Nurse hours.** I add up RN, LPN and aide hours (see below).
 - **Flags.** Each NH-day gets true/false columns for unusual values, a
   `flag_any` column, and a `flag_reasons` list. **No row is deleted.**
 
 ### Which columns count as nurse hours, and why
 
-We count the same 8 job categories CMS uses for "total nurse staffing" on
+I count the same 8 job categories CMS uses for "total nurse staffing" on
 Care Compare:
 
 | Group | Columns |
@@ -107,9 +107,9 @@ Care Compare:
 | Nurse aides | `Hrs_CNA`, `Hrs_NAtrn` (aides in training), `Hrs_MedAide` (medication aides) |
 
 - Each category has three columns: total (`Hrs_RN`), employee (`Hrs_RN_emp`)
-  and contract (`Hrs_RN_ctr`). We add the **totals only**. Adding the
+  and contract (`Hrs_RN_ctr`). I add the **totals only**. Adding the
   employee and contract columns too would count every hour twice.
-- We keep the contract columns separately (`nurse_with_admin_hours_ctr`) for the later
+- I keep the contract columns separately (`nurse_with_admin_hours_ctr`) for the later
   agency-use signal.
 
 ### Two totals: all nurses, and hands-on nurses only
@@ -131,7 +131,7 @@ skill mix stays visible: `rn_with_admin_hours` / `rn_hands_on_hours`,
 `lpn_with_admin_hours` / `lpn_hands_on_hours`, and `aide_hands_on_hours`
 (aides have no admin category). Contract hours exist for both totals:
 `nurse_with_admin_hours_ctr` and `nurse_hands_on_hours_ctr`.
-- Using CMS's own definition means our numbers can be compared with Care
+- Using CMS's own definition means my numbers can be compared with Care
   Compare and with LTCCC, which uses the same PBJ data.
 - Non-nurse staff (therapists, activities, and so on) are in a separate PBJ
   file and are not counted.
@@ -150,7 +150,7 @@ skill mix stays visible: `rn_with_admin_hours` / `rn_hands_on_hours`,
 | `bad_value` | A date, census or hours value that is not readable |
 
 The 12, 1.5 and 5.25 limits are the ones CMS uses to leave out implausible
-staffing from its ratings. CMS applies them to a whole quarter; we apply them
+staffing from its ratings. CMS applies them to a whole quarter; I apply them
 to single days, so they catch more. They are settings in `db.py` and easy to
 change.
 
@@ -171,7 +171,7 @@ The signals (weekend drop, agency use, bad days, HPRD trend) are calculated sepa
 
 ## Step 5: Check against LTCCC (`validate.py`)
 
-LTCCC (Long Term Care Community Coalition) publishes a home-by-home
+LTCCC (Long Term Care Community Coalition) publishes a nursing-home-level
 spreadsheet each quarter from the same PBJ data. Download it from
 [nursinghome411.org](https://nursinghome411.org/data/staffing/) into
 `data/external/ltccc/`, then run:
@@ -189,5 +189,5 @@ For each configured state it:
   `validation/targets/<STATE>-<quarter>.toml`, if that file exists
 - writes `docs/validation/ltccc-<STATE>-<quarter>.md` and a CSV with every nursing home
 
-It never changes our numbers. Every rate is total hours divided by total
+It never changes my numbers. Every rate is total hours divided by total
 resident days, never an average of averages.

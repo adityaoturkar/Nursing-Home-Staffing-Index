@@ -1,6 +1,6 @@
-# Do our numbers match? California, Q2 2025 (April–June 2025)
+# Do my numbers match? California, Q2 2025 (April–June 2025)
 
-*Checked December 27, 2026. Part of the Nursing Home Staffing Index.*
+*Checked December 28, 2026. Part of the Nursing Home Staffing Index.*
 
 Before we publish anything about nursing home staffing, we check our numbers
 against other groups that analyze the same federal data. If two independent
@@ -9,7 +9,7 @@ trust that the data was downloaded and added up correctly.
 
 **Every one of the 1,141 California nursing homes matches LTCCC exactly.**
 
-## What we compared
+## What I compared
 
 - **Our numbers** come from the Centers for Medicare & Medicaid Services
   (CMS) Payroll Based Journal (PBJ): the hours that nursing staff are paid to
@@ -63,7 +63,7 @@ A difference smaller than about 0.000000001 is not a real difference. It is
 the last-digit rounding every computer makes when it adds up millions of
 decimal numbers, and it changes in the 12th decimal place or later.
 
-**A note on LTCCC's file:** its agency (contract) share column is written as a percentage in this file (3.87 for 3.87%), not as a fraction (0.0387) as in other quarters. We read it as a percentage before comparing. Our own numbers are unchanged.
+**A note on LTCCC's file:** its agency (contract) share column is written as a percentage in this file (3.87 for 3.87%), not as a fraction (0.0387) as in other quarters. I read it as a percentage before comparing. My own numbers are unchanged.
 
 ### The 20 nursing homes with the biggest differences
 
@@ -92,7 +92,7 @@ decimal numbers, and it changes in the 12th decimal place or later.
 
 These are the nursing homes at the top of the list, but none of the differences is real: the largest is in the 12th decimal place or later. The order of this list is effectively random.
 
-## 3. What could cause differences, and why we saw none
+## 3. What could cause differences, and why I saw none
 
 Differences between two analyses of PBJ data usually come from one of these:
 

@@ -78,7 +78,7 @@ def pbj_quarters(catalog: dict, n: int = 8) -> list[QuarterSource]:
     """The newest n complete quarters of PBJ Daily Nurse Staffing, oldest first.
 
     A quarter can list two API links: a rolling "latest" alias and the
-    quarter's own dataset. We use the one whose id matches the CSV file, so
+    quarter's own dataset. I use the one whose id matches the CSV file, so
     the API rows and the published CSV are the same release.
     """
     found: dict[str, QuarterSource] = {}

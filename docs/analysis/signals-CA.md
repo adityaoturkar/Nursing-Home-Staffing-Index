@@ -1,4 +1,4 @@
-# Staffing-strain signals: CA, preview
+# Staffing signals: CA, preview
 
 *Calculated December 28, 2026. Not yet published: for review before the site is
 built. NH = nursing home.*

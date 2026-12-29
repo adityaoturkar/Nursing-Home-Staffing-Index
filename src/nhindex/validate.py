@@ -1,8 +1,8 @@
-"""Check our numbers against LTCCC's published nurse staffing file.
+"""Check my numbers against LTCCC's published nurse staffing file.
 
 LTCCC (Long Term Care Community Coalition, nursinghome411.org) publishes a
 facility-level spreadsheet each quarter, built from the same CMS PBJ data.
-If our download, filters and sums are right, every nursing home should match.
+If my download, filters and sums are right, every nursing home should match.
 
 All rates are "hours divided by resident days" (a weighted ratio), never an
 average of per-nursing-home averages.
@@ -18,7 +18,7 @@ from .settings import sql_list
 
 LTCCC_NURSE_SHEET = "Nurse"
 
-# LTCCC column -> our name. Hours and census are LTCCC's daily averages for
+# LTCCC column -> my name. Hours and census are LTCCC's daily averages for
 # the quarter (quarter total / calendar days).
 LTCCC_COLUMNS = {
     "PROVNUM": "provnum",
@@ -35,7 +35,7 @@ LTCCC_COLUMNS = {
     "% Total Nurse Contract": "contract_share",
 }
 
-# Measures compared nursing home by nursing home: (our name, label, decimals to show).
+# Measures compared nursing home by nursing home: (my name, label, decimals to show).
 FACILITY_MEASURES = [
     ("census", "Average residents per day", 2),
     ("total_hours", "Total nurse hours per day", 2),
@@ -58,7 +58,7 @@ def read_ltccc_nurse(path: Path, states: tuple[str, ...]) -> list[dict]:
     LTCCC's Q2 2026 file stores it as a fraction (0.0387), but its Q2 2025 file
     as a percentage (3.87). If any value is above 1, the whole column is read
     as a percentage and divided by 100, and `contract_share_was_percent` is set
-    so the report can say so. Our own numbers are never changed.
+    so the report can say so. My own numbers are never changed.
     """
     import openpyxl  # only needed for this check
 

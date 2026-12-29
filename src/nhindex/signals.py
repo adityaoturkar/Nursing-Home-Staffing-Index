@@ -1,4 +1,4 @@
-"""The four staffing-strain signals, per county, state and quarter.
+"""The four staffing signals, per county, state and quarter.
 
 Rules (decided with the user, 2026-12-26; see
 docs/superpowers/specs/2026-12-26-signals-design.md):
