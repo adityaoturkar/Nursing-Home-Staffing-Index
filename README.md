@@ -1,5 +1,8 @@
 # Project 1  Nursing Home Staffing Index
 
+**Website:** https://adityaoturkar.github.io/Nursing-Home-Staffing-Index/
+**DOI:** [10.5281/zenodo.25776429](https://doi.org/10.5281/zenodo.25776429)
+
 ## What I'm building
 
 **Nursing Home Staffing Index**: a national index, starting with California in version 1 (v1).
@@ -173,6 +176,21 @@ ORDER BY weekend_drop DESC;
 SELECT provname, work_date, census, nurse_with_admin_hours, flag_reasons
 FROM pbj_daily WHERE flag_any ORDER BY work_date;
 ```
+
+## How to cite
+
+Oturkar, A. (2026). *Nursing Home Staffing Index: California, Version 1.* Data: CMS Payroll
+Based Journal, July–September 2024 to April–June 2026.
+https://adityaoturkar.github.io/Nursing-Home-Staffing-Index/.
+https://doi.org/10.5281/zenodo.25776429
+
+The same citation is in [CITATION.cff](CITATION.cff), which GitHub shows as "Cite this repository".
+
+## Disclosure
+
+I join Clipboard Health, a healthcare staffing company, on January 11, 2027. I built this
+project independently, on my own time, using public data, and finished version 1 in
+December 2026. Clipboard Health did not fund, review or approve it.
 
 ## License
 

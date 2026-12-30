@@ -117,6 +117,43 @@ def ordinal(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
+# --------------------------------------------------------------------------- launch
+
+def launch_problems():
+    """Placeholders, the visit counter, and links. The site is served from
+    /Nursing-Home-Staffing-Index/, so every internal link must be relative and point to a
+    file (and section) that exists; a link starting with "/" would leave that folder."""
+    out, root = [], SITE.resolve()
+    htmls = sorted(SITE.rglob("*.html"))
+    ids = {f.resolve(): set(re.findall(r'\sid="([^"]+)"', f.read_text())) for f in htmls}
+    for f in htmls:
+        rel, raw = f.relative_to(SITE), f.read_text()
+        # split so that a search of the repo for these finds only real leftovers
+        for bad in ("TO FILL" + " IN", "fill" + "-box", 'class="' + 'fill"', "Adi" + " Oturkar"):
+            if bad in raw:
+                out.append(f"{rel}: contains {bad!r}")
+        if ('location.hostname === "adityaoturkar.github.io"' not in raw
+                or 'dataset.goatcounter = "https://nursing-home-index.goatcounter.com/count"' not in raw):
+            out.append(f"{rel}: visit counter missing or not limited to the published site")
+        for link in re.findall(r'(?:href|src)="([^"]*)"', raw):
+            if re.match(r"(https?:|mailto:)", link):
+                continue
+            if link.startswith("/"):
+                out.append(f"{rel}: link {link!r} starts with / and breaks under the site's folder")
+                continue
+            path, _, frag = link.partition("#")
+            target = (f.parent / path).resolve() if path else f.resolve()
+            if root not in target.parents or not target.exists():
+                out.append(f"{rel}: link {link!r} points to a missing file")
+            elif frag and frag not in ids.get(target, set()):
+                out.append(f"{rel}: link {link!r} points to a missing section")
+    dl = (SITE / "data.html").read_text()
+    for f in (SITE / "downloads").iterdir():
+        if f'href="downloads/{f.name}" download data-goatcounter-click=' not in dl:
+            out.append(f"downloads/{f.name}: no download link with a click counter")
+    return out
+
+
 # --------------------------------------------------------------------------- checks
 
 class Page:
@@ -145,7 +182,7 @@ class Page:
 ALLOWED = re.compile(  # numbers that are dates, labels, rules or fixed text, not data
     r"^(20\d\d|\d{2}|20|10|3|5|1|0|1\.0|0\.8|50|90|12|6|4|9|1\.5|0\.2|3\.6|3\.8|4\.0|4\.2|"
     r"1st|2|8|10%|20%|50%|80%|90%|0|4–9|1–3)$")
-CONTEXT_OK = ("a quarter or more", "nursinghome411", "June 2026, ", "about 101,138", " 4.39 ", " 0.60 ", " 4.55 ", " 3.98 ", " 13% ", " 2.2% ", "eight categories", "05A364", "0.000000001", "6 measures", "0 NHs differ", "SHA-256", "TO FILL IN", "Version 1", "2-digit", "5-digit", "codes ", "20-bed", "200-bed",
+CONTEXT_OK = ("a quarter or more", "nursinghome411", "June 2026, ", "about 101,138", " 4.39 ", " 0.60 ", " 4.55 ", " 3.98 ", " 13% ", " 2.2% ", "eight categories", "05A364", "0.000000001", "6 measures", "0 NHs differ", "SHA-256", "Version 1", "2-digit", "5-digit", "codes ", "20-bed", "200-bed",
               "Rural-Urban Continuum Codes 2023", "Axis starts at", "1 = highest", "2026Q2 =",
               "1 − weekend", "1st =", "for example 2026Q2", "20% below", "more than 20%",
               "10% of", "fewer than 3", "about 90", "5 NHs by hand", "the 5 ", "5 rural",
@@ -383,8 +420,19 @@ def main():
             if int(r["nursing_homes"]) != len(cq) or len(cq) < MIN_NH:
                 bad_csv += 1
 
+    # ---- launch details, written out here independently of the builder
+    dp.expect("https://doi.org/10.5281/zenodo.25776429", "DOI")
+    dp.expect("Oturkar, A. (2026).", "citation author and year")
+    dp.expect("https://adityaoturkar.github.io/Nursing-Home-Staffing-Index/", "site address")
+    dp.expect("I use GoatCounter to count visits and downloads. It sets no cookies.", "counting note")
+    me.expect("I join Clipboard Health, a healthcare staffing company, on January 11, 2027.",
+              "disclosure")
+    problems = launch_problems()
+
     # ---- report
-    failed = False
+    failed = bool(problems)
+    for x in problems:
+        print("  LAUNCH", x)
     for rel, pg in sorted(pages.items()):
         un = [(n, c) for n, c in pg.unexplained()
               if not ALLOWED.match(n.strip("−+-")) and not any(k in c for k in CONTEXT_OK)]

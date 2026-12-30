@@ -12,11 +12,10 @@ first. Writes:
     site/downloads/*.csv        the published figures
     site/assets/style.css
 
-Page views and downloads are counted only if ANALYTICS_URL is set (GoatCounter, which
-sets no cookies). It is empty here, so the local build sends nothing anywhere. The
-site loads no outside fonts or scripts.
-
-Placeholders that Aditya fills in before publishing are marked "TO FILL IN".
+Visits and downloads are counted with GoatCounter, which sets no cookies. The counter
+loads only when the page is served from SITE_HOST, so opening the site from this folder
+or from a local server counts nothing. Apart from the counter, the site loads no outside
+fonts or scripts.
 """
 
 from __future__ import annotations
@@ -26,7 +25,6 @@ import html
 import re
 import statistics
 import sys
-from datetime import date
 from pathlib import Path
 
 import duckdb
@@ -42,11 +40,17 @@ SITE = ROOT / "site"
 STATE, STATE_NAME = "CA", "California"
 AUTHOR = "Aditya Oturkar"
 VERSION_NOTE = "Version 1"
-ANALYTICS_URL = ""  # e.g. "https://<code>.goatcounter.com/count"; empty = no counting
-SITE_URL = "TO FILL IN: site address"
-DOI = "TO FILL IN: Zenodo DOI (made from the GitHub release)"
-CONTACT_URL = "TO FILL IN: contact link"
-ERROR_URL = "TO FILL IN: error report link"
+RELEASE_YEAR = 2026  # year of version 1, used in the citation and credit line
+ANALYTICS_URL = "https://nursing-home-index.goatcounter.com/count"
+SITE_HOST = "adityaoturkar.github.io"  # count visits only on the published site
+SITE_URL = "https://adityaoturkar.github.io/Nursing-Home-Staffing-Index/"
+DOI = "10.5281/zenodo.25776429"
+CONTACT_EMAIL = "OturkarAditya@Gmail.com"
+ERROR_URL = "https://github.com/adityaoturkar/Nursing-Home-Staffing-Index/issues"
+DISCLOSURE = ("I join Clipboard Health, a healthcare staffing company, on January 11, 2027. "
+              "I built this project independently, on my own time, using public data, and "
+              "finished version 1 in December 2026. Clipboard Health did not fund, review or "
+              "approve it.")
 QUARTER_NAMES = {"Q1": "January–March", "Q2": "April–June", "Q3": "July–September",
                  "Q4": "October–December"}
 BLUE, ORANGE = "#257de0", "#f47230"
@@ -80,10 +84,6 @@ def ordinal(n):
     n = int(round(n))
     suf = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
     return f"{n}{suf}"
-
-
-def placeholder(text):
-    return f'<span class="fill">{e(text)}</span>'
 
 
 # --------------------------------------------------------------------------- data
@@ -201,10 +201,11 @@ def gather(con):
 # --------------------------------------------------------------------------- page parts
 
 def analytics_tag():
-    if not ANALYTICS_URL:
-        return "<!-- Visitor counts: off in this local build (set ANALYTICS_URL). -->"
-    return (f'<script data-goatcounter="{e(ANALYTICS_URL)}" async '
-            f'src="https://gc.zgo.at/count.js"></script>')
+    # GoatCounter: no cookies. Loaded only on the published site, never locally.
+    return (f'<script>if (location.hostname === "{SITE_HOST}") {{'
+            f'var s = document.createElement("script"); s.async = true;'
+            f's.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = "{ANALYTICS_URL}";'
+            f'document.head.appendChild(s);}}</script>')
 
 
 def page(title, body, depth=0, current=""):
@@ -646,16 +647,16 @@ def method(d):
   <h2>Report an error</h2>
   <p>If you think a figure is wrong, please tell me which county, signal and quarter, and what you
   expected. I will check it, correct it if it is wrong, and note the correction on this page.</p>
-  <p>Report it here: {placeholder(ERROR_URL)}</p>
+  <p>Report it on <a href="{ERROR_URL}">this project's GitHub Issues page</a>, or email me at
+  <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
 </div></section>
 
 <section id="about" class="alt"><div class="wrap">
   <h2>About</h2>
   <p>I am {AUTHOR}. I built this index, its data pipeline and its tests. The code and method are
   public.</p>
-  <!-- TO FILL IN: employment disclosure -->
-  <div class="fill-box"><b>TO FILL IN: employment disclosure.</b> This space is for
-  {AUTHOR}'s statement about current employment and any conflicts of interest.</div>
+  <h3>Disclosure</h3>
+  <p>{e(DISCLOSURE)}</p>
 </div></section>
 """
     return page("Method", body, 0, "method")
@@ -663,7 +664,7 @@ def method(d):
 
 def data_page(d, files):
     L = d["latest"]
-    year = date.today().year
+    year = RELEASE_YEAR
     rows = "".join(f'<li><a href="downloads/{f}" download data-goatcounter-click="download-{f}">'
                    f"{f}</a> ({size}) · {desc}</li>" for f, size, desc in files)
     body = f"""
@@ -696,7 +697,8 @@ def data_page(d, files):
   <h2>How to cite</h2>
   <p class="cite">Oturkar, A. ({year}). <i>Nursing Home Staffing Index: {STATE_NAME}, Version 1.</i>
   Data: CMS Payroll Based Journal, {qname(d['quarters'][0])} to {qname(L)}.
-  {placeholder(SITE_URL)}. {placeholder(DOI)}.</p>
+  <a href="{SITE_URL}">{SITE_URL}</a>.
+  <a href="https://doi.org/{DOI}">https://doi.org/{DOI}</a></p>
 </div></section>
 <section id="license"><div class="wrap">
   <h2>License</h2>
@@ -708,7 +710,7 @@ def data_page(d, files):
     <li><b>My code</b>, which builds the index and this website, is licensed under the MIT License.</li>
   </ul>
   <p><b>How to credit me:</b> "{AUTHOR}, Nursing Home Staffing Index: {STATE_NAME},
-  Version 1 ({date.today().year}), licensed under CC BY 4.0." Add a link to the index, and say
+  Version 1 ({RELEASE_YEAR}), licensed under CC BY 4.0." Add a link to the index, and say
   if you changed anything. For research, use the <a href="#cite">citation above</a>.</p>
   <p><b>Data that is not mine:</b> the original data come from the Centers for Medicare &amp;
   Medicaid Services (CMS) and the US Department of Agriculture (USDA). They are not my work,
@@ -717,9 +719,11 @@ def data_page(d, files):
 </div></section>
 <section id="contact" class="alt"><div class="wrap">
   <h2>Contact</h2>
-  <p>Questions, corrections or uses of the index: {placeholder(CONTACT_URL)}</p>
-  <p class="note">This site sets no cookies and loads nothing from other sites.
-  {"It counts page views and downloads with GoatCounter, which stores no personal data." if ANALYTICS_URL else "Visitor and download counting is not switched on yet."}</p>
+  <p>Questions, corrections or uses of the index: email me at
+  <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. To report an error in a figure, you can
+  also use <a href="{ERROR_URL}">GitHub Issues</a>.</p>
+  <p class="note">I use GoatCounter to count visits and downloads. It sets no cookies.
+  Apart from that counter, the site loads nothing from other sites.</p>
 </div></section>
 """
     return page("Data and citation", body, 0, "data")
@@ -954,8 +958,6 @@ input[type=search]{width:100%;max-width:420px;font:inherit;padding:10px 12px;bor
 .rank{font-size:14px;margin:10px 0 0}
 .callout{border-left:4px solid var(--yel);background:var(--soft);padding:4px 14px}
 .toc{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;font-weight:700}
-.fill{background:#ffe1e1;color:#7a0000;padding:0 4px;font-weight:700}
-.fill-box{border:2px dashed #c00;padding:14px;color:light-dark(#7a0000,#ffb3b3)}
 .cite{font-size:16px;background:var(--bg);border:1px solid var(--line);padding:12px}
 .sr{position:absolute;left:-9999px}
 footer{padding:24px 0 40px;font-size:14px;color:var(--slate)}
