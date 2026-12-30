@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation · Nursing Home Staffing Index</title>
+<link rel="stylesheet" href="assets/style.css">
+<!-- Visitor counts: off in this local build (set ANALYTICS_URL). -->
+</head>
+<body>
+<div class="banner">Version 1</div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Nursing Home Staffing Index</a>
+  <nav><a href="index.html">Overview</a><a href="method.html" aria-current=page>Method</a><a href="data.html">Data and citation</a></nav>
+</div></header>
+<main>
+
+<section class="hero small"><div class="wrap">
+  <p class="kicker"><a href="method.html#validation">Method</a> · Validation</p>
+  <h1>My calculations match LTCCC's for every California nursing home</h1>
+  <p class="lede">Before publishing, I checked my calculations against figures published by
+  the Long Term Care Community Coalition (LTCCC), a nonprofit that works from the same federal
+  data.</p>
+  <div class="pair compact">
+    <div><b>1,141 of 1,141</b><span>NHs match,
+      April–June 2025</span></div>
+    <div><b>1,146 of 1,146</b><span>NHs match,
+      April–June 2026</span></div>
+  </div>
+  <p class="caveat">This shows my calculations match LTCCC's. It does not show that nursing
+  homes reported correct hours to CMS. LTCCC did not review or endorse this project.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What I compared</h2>
+  <p><b>My figures</b> come from the CMS Payroll Based Journal: the hours each NH's nursing staff
+  were paid to work, day by day. <b>LTCCC's figures</b> come from the same data, published for
+  every NH each quarter on nursinghome411.org.</p>
+  <p>Both use the same definition of total nurse staffing: registered nurses (including the
+  director of nursing and RNs with admin duties), licensed practical nurses (including those
+  with admin duties), certified nurse aides, aides in training and medication aides. Every rate
+  is total hours divided by total resident days.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Results</h2>
+  <h3>April–June 2025: 1,141 of 1,141 NHs match</h3>
+  <p>I matched every NH on its CMS facility ID, with none left over in either file. On each of
+  the 6 measures compared NH by NH, 0 NHs differ: the largest
+  difference is below 0.000000001, which is computer
+  rounding, not a real difference.</p>
+  <table><thead><tr><th>State figure</th><th class=n>Mine</th><th class=n>LTCCC</th></tr></thead>
+  <tbody><tr><td>Nursing homes</td><td class=n>1,141</td><td class=n>1,141</td></tr><tr><td>Average residents per day</td><td class=n>99,990.4</td><td class=n>99,990.4</td></tr><tr><td>Total nurse hours per resident day</td><td class=n>4.3546</td><td class=n>4.3546</td></tr><tr><td>Registered nurse hours per resident day</td><td class=n>0.5565</td><td class=n>0.5565</td></tr><tr><td>Hands-on nurse hours per resident day</td><td class=n>4.0927</td><td class=n>4.0927</td></tr><tr><td>Agency (contract) share of all nurse hours</td><td class=n>2.780%</td><td class=n>2.780%</td></tr></tbody></table><h3>April–June 2026: 1,146 of 1,146 NHs match</h3>
+  <p>I matched every NH on its CMS facility ID, with none left over in either file. On each of
+  the 6 measures compared NH by NH, 0 NHs differ: the largest
+  difference is below 0.000000001, which is computer
+  rounding, not a real difference.</p>
+  <table><thead><tr><th>State figure</th><th class=n>Mine</th><th class=n>LTCCC</th></tr></thead>
+  <tbody><tr><td>Nursing homes</td><td class=n>1,146</td><td class=n>1,146</td></tr><tr><td>Average residents per day</td><td class=n>101,137.9</td><td class=n>101,137.9</td></tr><tr><td>Total nurse hours per resident day</td><td class=n>4.3885</td><td class=n>4.3885</td></tr><tr><td>Registered nurse hours per resident day</td><td class=n>0.5975</td><td class=n>0.5975</td></tr><tr><td>Hands-on nurse hours per resident day</td><td class=n>4.1156</td><td class=n>4.1156</td></tr><tr><td>Agency (contract) share of all nurse hours</td><td class=n>2.203%</td><td class=n>2.203%</td></tr></tbody></table>
+  <h3>Published state figures, April–June 2026</h3>
+  <p>8 of 8 published state figures match mine, rounded to the same
+  number of decimals.</p>
+  <table><thead><tr><th>Measure</th><th class=n>Mine</th><th class=n>Published</th>
+  <th>Source</th><th>Result</th></tr></thead><tbody><tr><td>Nursing homes reporting</td><td class=n>1,146</td><td class=n>1,146</td><td>LTCCC, NursingHomeClear</td><td>Matches</td></tr><tr><td>Average residents per day</td><td class=n>101,137.9</td><td class=n>about 101,138</td><td>LTCCC</td><td>Matches</td></tr><tr><td>Total nurse hours per resident day</td><td class=n>4.3885</td><td class=n>4.39</td><td>LTCCC, NursingHomeClear</td><td>Matches</td></tr><tr><td>Registered nurse hours per resident day</td><td class=n>0.5975</td><td class=n>0.60</td><td>LTCCC, NursingHomeClear</td><td>Matches</td></tr><tr><td>Weekday nurse hours per resident day</td><td class=n>4.5525</td><td class=n>4.55</td><td>NursingHomeClear</td><td>Matches</td></tr><tr><td>Weekend nurse hours per resident day</td><td class=n>3.9778</td><td class=n>3.98</td><td>NursingHomeClear</td><td>Matches</td></tr><tr><td>Weekend drop</td><td class=n>12.62%</td><td class=n>13%</td><td>NursingHomeClear</td><td>Matches</td></tr><tr><td>Agency (contract) share of nurse hours</td><td class=n>2.203%</td><td class=n>2.2%</td><td>NursingHomeClear</td><td>Matches</td></tr></tbody></table>
+</div></section>
+
+<section id="differ"><div class="wrap">
+  <h2>Why these figures differ slightly from the rest of the site</h2>
+  <p>To compare like with like, this check counts the way LTCCC does: <b>every reported day of
+  every NH</b>. The rest of the site leaves out unreported days (days with residents but no
+  nurse hours) and NHs missing more than 10% of their days in a quarter. So the site's figures
+  differ slightly from the ones on this page.</p>
+  <table><thead><tr><th>Quarter</th><th class=n>NHs, this check</th><th class=n>NHs, site</th>
+  <th class=n>Hands-on hours, this check</th><th class=n>Hands-on hours, site</th></tr></thead>
+  <tbody><tr><td>April–June 2025</td><td class=n>1,141</td><td class=n>1,138</td><td class=n>4.0927</td><td class=n>4.0924</td></tr><tr><td>April–June 2026</td><td class=n>1,146</td><td class=n>1,142</td><td class=n>4.1156</td><td class=n>4.1171</td></tr></tbody></table>
+  <p class="note">Hands-on hours are per resident per day.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>What usually makes figures differ, and why they didn't here</h2>
+  <ol>
+    <li><b>Different data releases.</b> CMS sometimes republishes a quarter with corrections.
+    Because every NH matches, my download and LTCCC's file come from the same release.</li>
+    <li><b>Different job categories.</b> Both use the same eight categories.</li>
+    <li><b>Different resident counts.</b> Both divide each quarter's totals by its calendar days.</li>
+    <li><b>Facility IDs damaged in a spreadsheet.</b> CMS facility IDs are six characters, and some
+    have a letter (such as 05A364). Treated as numbers, they lose leading zeros and stop matching.
+    I keep IDs as text, and every NH matched.</li>
+    <li><b>Removing unusual values.</b> I flag unusual days but never delete them. My totals include
+    them and still match, so LTCCC's figures include them too.</li>
+  </ol>
+  <p><b>I did not adjust any of my numbers to make them match.</b></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Sources</h2>
+  <ul>
+    <li>CMS, Payroll Based Journal Daily Nurse Staffing, data.cms.gov.</li>
+    <li>LTCCC, Nursing Home Staffing April–June 2025: file <code>PBJ-Nurse-Q2-2025.xlsx</code> (SHA-256 539afeacf4f23e9d…)</li><li>LTCCC, Nursing Home Staffing April–June 2026: file <code>PBJ-Nurse-Q2-2026.xlsx</code> (SHA-256 002b0ae033d50335…)</li>
+    <li>NursingHomeClear: the published state figures for weekday and weekend hours, weekend drop
+    and agency share.</li>
+  </ul>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+  <p>Nursing Home Staffing Index, California. Built by Aditya Oturkar from public federal data.
+  Version 1</p>
+  <p><a href="method.html#report-error">Report an error</a> ·
+  <a href="data.html#cite">How to cite</a> ·
+  <a href="data.html#contact">Contact</a></p>
+</div></footer>
+</body>
+</html>

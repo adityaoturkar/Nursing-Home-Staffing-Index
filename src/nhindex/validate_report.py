@@ -55,7 +55,7 @@ def target_rows(ours: dict, targets: dict) -> list[dict]:
         shown = 1 if u == "count" and t.get("approximate") else (0 if u == "count" else d + 2)
         rows.append({
             "Measure": t["label"],
-            "Our number": fmt(mine, u, shown),
+            "My number": fmt(mine, u, shown),
             "Published": ("about " if t.get("approximate") else "") + fmt(t["value"], u, d),
             "Difference": signed(diff, shown) + (" points" if u == "share" else ""),
             "Source": t["source"],
@@ -117,7 +117,7 @@ def render(con, quarter: str, state: str, ltccc_file: Path, targets: dict | None
     ]
     side_rows = [{
         "Measure": label,
-        "Our number": fmt(ours[k], u, d),
+        "My number": fmt(ours[k], u, d),
         "LTCCC file": fmt(lt[k], u, d),
         "Difference": signed((ours[k] - lt[k]) * (100 if u == "share" else 1), d),
     } for label, k, u, d in side]
@@ -125,7 +125,7 @@ def render(con, quarter: str, state: str, ltccc_file: Path, targets: dict | None
     top = [{
         "Facility ID": r["provnum"],
         "Nursing home": r["provname"],
-        "Our total HPRD": f"{r['ours_total_hprd']:.4f}",
+        "My total HPRD": f"{r['ours_total_hprd']:.4f}",
         "LTCCC total HPRD": f"{r['ltccc_total_hprd']:.4f}",
         "Difference": sci(abs(r["diff_total_hprd"])),
         "Census difference": sci(abs(r["diff_census"])),
@@ -152,22 +152,22 @@ def render(con, quarter: str, state: str, ltccc_file: Path, targets: dict | None
         targets_section = f"""
 ## 1. State totals against published figures
 
-{n_ok} of {len(all_targets)} published figures match our numbers once ours are
+{n_ok} of {len(all_targets)} published figures match my numbers once mine are
 rounded the same way.
 
 {md_table(all_targets)}
 
-"Matches" means our number, rounded to the same number of decimals as the
+"Matches" means my number, rounded to the same number of decimals as the
 published figure, is the same. The weekday, weekend and agency figures are
-from NursingHomeClear; we do not have its nursing-home-level data, so those are
-checked at state level only. We count Saturday and Sunday as the weekend.
+from NursingHomeClear; I do not have its nursing-home-level data, so those are
+checked at state level only. I count Saturday and Sunday as the weekend.
 """
 
     return f"""# Do my numbers match? {name}, {qt}
 
 *Checked {date.today():%B %-d, %Y}. Part of the Nursing Home Staffing Index.*
 
-Before we publish anything about nursing home staffing, we check our numbers
+Before I publish anything about nursing home staffing, I check my numbers
 against other groups that analyze the same federal data. If two independent
 teams start from the same raw files and get the same answers, readers can
 trust that the data was downloaded and added up correctly.
@@ -176,7 +176,7 @@ trust that the data was downloaded and added up correctly.
 
 ## What I compared
 
-- **Our numbers** come from the Centers for Medicare & Medicaid Services
+- **My numbers** come from the Centers for Medicare & Medicaid Services
   (CMS) Payroll Based Journal (PBJ): the hours that nursing staff are paid to
   work each day at every nursing home, which nursing homes must report to CMS.
 - **LTCCC's numbers** come from the Long Term Care Community Coalition, a
@@ -188,7 +188,7 @@ Both use the same definition of **total nurse staffing**: registered nurses
 practical nurses (LPNs, including those with admin duties), certified nurse
 aides, aides in training and medication aides.
 
-Every rate is **total hours divided by total resident days**. We never
+Every rate is **total hours divided by total resident days**. I never
 average the averages, because that would let a 20-bed nursing home count as much as a
 200-bed nursing home.
 {targets_section}
@@ -201,12 +201,12 @@ same way its spreadsheet does it.
 
 ## {3 if all_targets else 2}. By nursing home
 
-We matched every nursing home in the two sources on its CMS facility ID.
+I matched every nursing home in the two sources on its CMS facility ID.
 
-- Nursing homes in our data: **{match['ours']:,}**
+- Nursing homes in my data: **{match['ours']:,}**
 - Nursing homes in LTCCC's file: **{match['ltccc']:,}**
 - Matched on facility ID: **{match['matched']:,}**
-  (only in ours: {match['only_ours']}, only in LTCCC's: {match['only_ltccc']})
+  (only in mine: {match['only_ours']}, only in LTCCC's: {match['only_ltccc']})
 
 {md_table(stat_rows)}
 
@@ -225,7 +225,7 @@ decimal numbers, and it changes in the 12th decimal place or later.
 Differences between two analyses of PBJ data usually come from one of these:
 
 1. **Different data releases.** CMS sometimes republishes a quarter with
-   corrections. Because every nursing home matches, our download and LTCCC's file
+   corrections. Because every nursing home matches, my download and LTCCC's file
    must come from the same release.
 2. **Different job categories.** For example, leaving out the director of
    nursing, or adding non-nurse staff. Both use the same eight categories.
@@ -235,12 +235,12 @@ Differences between two analyses of PBJ data usually come from one of these:
 4. **Facility IDs damaged in a spreadsheet.** CMS facility IDs are six
    characters, and {match['ids_with_letters']} {name} nursing homes have a letter in theirs (such as
    `05A364`). If IDs are treated as numbers, leading zeros are lost and those
-   nursing homes no longer match. We keep IDs as text, and all {match['matched']:,} matched.
-5. **Removing unusual values.** We flag unusual days (for example, more than
-   12 nurse hours per resident) but never delete them. Our totals include
+   nursing homes no longer match. I keep IDs as text, and all {match['matched']:,} matched.
+5. **Removing unusual values.** I flag unusual days (for example, more than
+   12 nurse hours per resident) but never delete them. My totals include
    those days and still match LTCCC's, so LTCCC's figures include them too.
 
-We did not adjust any of our numbers to make them match.
+I did not adjust any of my numbers to make them match.
 
 ## Sources
 

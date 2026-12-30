@@ -145,7 +145,7 @@ class Page:
 ALLOWED = re.compile(  # numbers that are dates, labels, rules or fixed text, not data
     r"^(20\d\d|\d{2}|20|10|3|5|1|0|1\.0|0\.8|50|90|12|6|4|9|1\.5|0\.2|3\.6|3\.8|4\.0|4\.2|"
     r"1st|2|8|10%|20%|50%|80%|90%|0|4–9|1–3)$")
-CONTEXT_OK = ("June 2026, ", "TO FILL IN", "Version 1", "2-digit", "5-digit", "codes ", "20-bed", "200-bed",
+CONTEXT_OK = ("a quarter or more", "nursinghome411", "June 2026, ", "about 101,138", " 4.39 ", " 0.60 ", " 4.55 ", " 3.98 ", " 13% ", " 2.2% ", "eight categories", "05A364", "0.000000001", "6 measures", "0 NHs differ", "SHA-256", "TO FILL IN", "Version 1", "2-digit", "5-digit", "codes ", "20-bed", "200-bed",
               "Rural-Urban Continuum Codes 2023", "Axis starts at", "1 = highest", "2026Q2 =",
               "1 − weekend", "1st =", "for example 2026Q2", "20% below", "more than 20%",
               "10% of", "fewer than 3", "about 90", "5 NHs by hand", "the 5 ", "5 rural",
@@ -192,6 +192,7 @@ def main():
         ov.expect(f"{g} {len(Q(L, county=g))} NH", f"county list {g}")
 
     # ---- county pages
+    one_nh = []
     counties = sorted({r["county"] for r in rows if r["q"] == L})
     shown = {g for g in counties if len(Q(L, county=g)) >= MIN_NH}
     rk_wd = avg_ranks({g: m_wd(Q(L, county=g)) for g in shown})
@@ -231,12 +232,20 @@ def main():
                           f"{pct(m_ag(cq))} {m_hprd(cq):.2f}", f"history {q}")
             else:
                 pg.expect(f"{qname(q)} {len(cq)} Too few NHs", f"history {q} hidden")
-        if g == "San Francisco":
-            nhs = Q(L, county=g)
-            drops = sorted(m_wd([x for x in nhs if x is not r]) for r in nhs)
-            own = statistics.median(m_wd([r]) for r in nhs)
-            pg.expect(f"Without it, the county's drop is {pct(drops[0])}, and the median NH's "
-                      f"drop is {pct(own)}", "San Francisco one-NH note")
+        if g in shown:
+            nhs = [r for r in Q(L, county=g) if r["cwd"] > 0 and r["cwe"] > 0]
+            low = min(m_wd([x for x in nhs if x is not r]) for r in nhs)
+            full = m_wd(nhs)
+            note = "depends heavily on one nursing home"
+            if (full - low) / full >= 0.25:
+                one_nh.append((g, len(nhs), full, low, (full - low) / full))
+                own = statistics.median(m_wd([r]) for r in nhs)
+                pg.expect(f"{g}'s weekend drop {note}. Without it, the county's drop is "
+                          f"{pct(low).replace('-', '−')}", "one-NH note")
+                pg.expect(f"the median NH's drop is {pct(own).replace('-', '−')}", "one-NH median")
+            elif note in pg.text:
+                pg.missing.append(f"one-NH note shown, but removing one NH lowers the drop by "
+                                  f"only {(full - low) / full:.0%}")
 
     # ---- method page
     me = page("method.html")
@@ -291,6 +300,9 @@ def main():
                 rhos.append(rank_corr(a, b))
         me.expect(f"{name}{':' if name in ('Weekend drop', 'Agency use') else ''} {min(rhos):.2f}–{max(rhos):.2f}",
                   f"rank correlation {name}")
+    me.expect(f"This applies to {len(one_nh)} counties", "one-NH county count")
+    for g, n, full, low, fall in one_nh:
+        me.expect(f"{g} {n} {pct(full)} {pct(low).replace('-', '−')} {fall:.0%}", f"one-NH list {g}")
     for g in ("San Francisco", "Nevada"):
         nhs = Q(L, county=g)
         drops = sorted(m_wd([x for x in nhs if x is not r]) for r in nhs)
@@ -306,6 +318,54 @@ def main():
             n = sum(1 for _ in csv.DictReader(f))
         me.expect(f"{qname(q)} ({n:,} NHs)", f"LTCCC matched {q}")
     me.expect(f"{len(quarters)} quarters, {qname(quarters[0])} to {qname(L)}", "quarters covered")
+
+    # ---- validation page: every NH matched, state figures recalculated from the daily rows
+    va = page("validation.html")
+    for q in ("2025Q2", "2026Q2"):
+        with (ROOT / "docs" / "validation" / f"ltccc-{STATE}-{q}.csv").open() as f:
+            lt = list(csv.DictReader(f))
+        assert all(abs(float(v)) <= 1e-9 for r in lt for k, v in r.items() if k.startswith("diff_")), q
+        n = len(lt)
+        va.expect(f"{n:,} of {n:,} NHs match, {qname(q)}", f"hero {q}")
+        va.expect(f"{qname(q)}: {n:,} of {n:,} NHs match", f"heading {q}")
+        m = con.execute("""
+            SELECT count(DISTINCT provnum), sum(census) / count(DISTINCT work_date),
+                   sum(nurse_with_admin_hours) / sum(census), sum(rn_with_admin_hours) / sum(census),
+                   sum(nurse_hands_on_hours) / sum(census),
+                   sum(nurse_with_admin_hours_ctr) / sum(nurse_with_admin_hours)
+            FROM pbj_daily WHERE state = ? AND quarter = ?""", [STATE, q]).fetchone()
+        F = lambda k: [float(r[k]) for r in lt]
+        cen, hrs = sum(F("ltccc_census")), sum(F("ltccc_total_hours"))
+        ltv = (n, cen, hrs / cen,
+               sum(a * b for a, b in zip(F("ltccc_rn_hprd"), F("ltccc_census"))) / cen,
+               sum(a * b for a, b in zip(F("ltccc_care_hprd"), F("ltccc_census"))) / cen,
+               sum(a * b for a, b in zip(F("ltccc_contract_share"), F("ltccc_total_hours"))) / hrs)
+        fm = [lambda x: f"{x:,.0f}", lambda x: f"{x:,.1f}", lambda x: f"{x:.4f}",
+              lambda x: f"{x:.4f}", lambda x: f"{x:.4f}", lambda x: pct(x, 3)]
+        for f_, a_, b_ in zip(fm, m, ltv):
+            va.expect(f"{f_(a_)} {f_(b_)}", f"state figure {q}")
+        site_n = len(Q(q))
+        va.expect(f"{qname(q)} {m[0]:,} {site_n:,} {m[4]:.4f} {m_hprd(Q(q)):.4f}", f"site vs check {q}")
+    va.expect("This shows my calculations match LTCCC's. It does not show that nursing homes "
+              "reported correct hours to CMS. LTCCC did not review or endorse this project.",
+              "disclaimer")
+    import tomllib
+    tg = tomllib.loads((ROOT / "validation" / "targets" / f"{STATE}-2026Q2.toml").read_text())
+    mine26 = con.execute("""
+        WITH d AS (SELECT *, dayofweek(work_date) IN (0, 6) AS we FROM pbj_daily
+                   WHERE state = ? AND quarter = '2026Q2')
+        SELECT count(DISTINCT provnum), sum(census) / count(DISTINCT work_date),
+               sum(nurse_with_admin_hours) / sum(census), sum(rn_with_admin_hours) / sum(census),
+               sum(nurse_with_admin_hours) FILTER (WHERE NOT we) / sum(census) FILTER (WHERE NOT we),
+               sum(nurse_with_admin_hours) FILTER (WHERE we) / sum(census) FILTER (WHERE we),
+               sum(nurse_with_admin_hours_ctr) / sum(nurse_with_admin_hours) FROM d""", [STATE]).fetchone()
+    nh, res, tot, rn, wkd, wke, ag = mine26
+    mine_by = {"nursing_homes": f"{nh:,}", "avg_residents": f"{res:,.1f}", "total_hprd": f"{tot:.4f}",
+               "rn_hprd": f"{rn:.4f}", "weekday_hprd": f"{wkd:.4f}", "weekend_hprd": f"{wke:.4f}",
+               "weekend_drop": pct(1 - wke / wkd, 2), "agency_share": pct(ag, 3)}
+    for t in tg["target"]:
+        va.expect(f"{t['label']} {mine_by[t['measure']]}", f"target {t['measure']}")
+    va.expect(f"{len(tg['target'])} of {len(tg['target'])} published state figures match", "targets count")
 
     # ---- data page: the download, row by row
     dp = page("data.html")

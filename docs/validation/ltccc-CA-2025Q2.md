@@ -1,8 +1,8 @@
 # Do my numbers match? California, Q2 2025 (April–June 2025)
 
-*Checked December 28, 2026. Part of the Nursing Home Staffing Index.*
+*Checked December 29, 2026. Part of the Nursing Home Staffing Index.*
 
-Before we publish anything about nursing home staffing, we check our numbers
+Before I publish anything about nursing home staffing, I check my numbers
 against other groups that analyze the same federal data. If two independent
 teams start from the same raw files and get the same answers, readers can
 trust that the data was downloaded and added up correctly.
@@ -11,7 +11,7 @@ trust that the data was downloaded and added up correctly.
 
 ## What I compared
 
-- **Our numbers** come from the Centers for Medicare & Medicaid Services
+- **My numbers** come from the Centers for Medicare & Medicaid Services
   (CMS) Payroll Based Journal (PBJ): the hours that nursing staff are paid to
   work each day at every nursing home, which nursing homes must report to CMS.
 - **LTCCC's numbers** come from the Long Term Care Community Coalition, a
@@ -23,7 +23,7 @@ Both use the same definition of **total nurse staffing**: registered nurses
 practical nurses (LPNs, including those with admin duties), certified nurse
 aides, aides in training and medication aides.
 
-Every rate is **total hours divided by total resident days**. We never
+Every rate is **total hours divided by total resident days**. I never
 average the averages, because that would let a 20-bed nursing home count as much as a
 200-bed nursing home.
 
@@ -32,7 +32,7 @@ average the averages, because that would let a 20-bed nursing home count as much
 Here LTCCC's state totals are rebuilt from its own nursing-home-level file, in the
 same way its spreadsheet does it.
 
-| Measure | Our number | LTCCC file | Difference |
+| Measure | My number | LTCCC file | Difference |
 |---|---|---|---|
 | Nursing homes | 1,141 | 1,141 | 0 |
 | Average residents per day | 99,990.4 | 99,990.4 | 0 |
@@ -43,12 +43,12 @@ same way its spreadsheet does it.
 
 ## 2. By nursing home
 
-We matched every nursing home in the two sources on its CMS facility ID.
+I matched every nursing home in the two sources on its CMS facility ID.
 
-- Nursing homes in our data: **1,141**
+- Nursing homes in my data: **1,141**
 - Nursing homes in LTCCC's file: **1,141**
 - Matched on facility ID: **1,141**
-  (only in ours: 0, only in LTCCC's: 0)
+  (only in mine: 0, only in LTCCC's: 0)
 
 | Measure | Nursing homes compared | Nursing homes with any difference | Largest difference |
 |---|---|---|---|
@@ -67,7 +67,7 @@ decimal numbers, and it changes in the 12th decimal place or later.
 
 ### The 20 nursing homes with the biggest differences
 
-| Facility ID | Nursing home | Our total HPRD | LTCCC total HPRD | Difference | Census difference |
+| Facility ID | Nursing home | My total HPRD | LTCCC total HPRD | Difference | Census difference |
 |---|---|---|---|---|---|
 | 555730 | FOOTHILL REGIONAL MEDICAL CENTER D/P SNF | 11.3515 | 11.3515 | < 0.000000001 | < 0.000000001 |
 | 056407 | ALL SAINTS HEALTHCARE SUBACUTE | 10.1592 | 10.1592 | < 0.000000001 | < 0.000000001 |
@@ -97,7 +97,7 @@ These are the nursing homes at the top of the list, but none of the differences 
 Differences between two analyses of PBJ data usually come from one of these:
 
 1. **Different data releases.** CMS sometimes republishes a quarter with
-   corrections. Because every nursing home matches, our download and LTCCC's file
+   corrections. Because every nursing home matches, my download and LTCCC's file
    must come from the same release.
 2. **Different job categories.** For example, leaving out the director of
    nursing, or adding non-nurse staff. Both use the same eight categories.
@@ -107,12 +107,12 @@ Differences between two analyses of PBJ data usually come from one of these:
 4. **Facility IDs damaged in a spreadsheet.** CMS facility IDs are six
    characters, and 24 California nursing homes have a letter in theirs (such as
    `05A364`). If IDs are treated as numbers, leading zeros are lost and those
-   nursing homes no longer match. We keep IDs as text, and all 1,141 matched.
-5. **Removing unusual values.** We flag unusual days (for example, more than
-   12 nurse hours per resident) but never delete them. Our totals include
+   nursing homes no longer match. I keep IDs as text, and all 1,141 matched.
+5. **Removing unusual values.** I flag unusual days (for example, more than
+   12 nurse hours per resident) but never delete them. My totals include
    those days and still match LTCCC's, so LTCCC's figures include them too.
 
-We did not adjust any of our numbers to make them match.
+I did not adjust any of my numbers to make them match.
 
 ## Sources
 

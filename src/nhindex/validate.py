@@ -107,7 +107,7 @@ def load_ltccc(con, rows: list[dict], quarter: str) -> None:
 
 
 def _ours_by_home_sql(quarter: str, states: tuple[str, ...]) -> str:
-    """Our per-nursing-home figures, built the way LTCCC builds theirs."""
+    """My per-nursing-home figures, built the way LTCCC builds theirs."""
     return f"""
         SELECT provnum, state, any_value(provname) AS provname,
                count(*) AS days_reported,
@@ -185,7 +185,7 @@ def difference_stats(rows: list[dict]) -> list[dict]:
 
 
 def state_measures(con, quarter: str, state: str) -> dict:
-    """Our state-level figures for one quarter, as weighted ratios."""
+    """My state-level figures for one quarter, as weighted ratios."""
     cols = ["nursing_homes", "avg_residents", "total_hprd", "rn_hprd", "care_hprd",
             "weekday_hprd", "weekend_hprd", "weekend_drop", "agency_share",
             "resident_days", "total_hours"]

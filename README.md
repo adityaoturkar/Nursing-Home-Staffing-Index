@@ -48,8 +48,8 @@ The index does not rate individual nursing homes or show whether any of them bro
   exactly (see [docs/validation/hand-check-CA-2025Q2.xlsx](docs/validation/hand-check-CA-2025Q2.xlsx)).
 - Checked California Q2 2026 against LTCCC's published file: all 1,146 nursing homes
   match exactly, and all 8 published state figures match
-  (see [docs/validation/ltccc-CA-2026Q2.md](docs/validation/ltccc-CA-2026Q2.md);
-  web page draft in [site/validation/ca-2026q2.html](site/validation/ca-2026q2.html)).
+  (see [docs/validation/ltccc-CA-2026Q2.md](docs/validation/ltccc-CA-2026Q2.md)).
+  Both checks are on the site's validation page, [site/validation.html](site/validation.html).
 - Checked California Q2 2025 the same way: all 1,141 nursing homes match exactly
   (see [docs/validation/ltccc-CA-2025Q2.md](docs/validation/ltccc-CA-2025Q2.md)). Both
   ends of the HPRD trend (2025Q2 → 2026Q2) are now checked against LTCCC.

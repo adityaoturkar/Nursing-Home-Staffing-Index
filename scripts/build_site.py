@@ -50,6 +50,7 @@ ERROR_URL = "TO FILL IN: error report link"
 QUARTER_NAMES = {"Q1": "January–March", "Q2": "April–June", "Q3": "July–September",
                  "Q4": "October–December"}
 BLUE, ORANGE = "#257de0", "#f47230"
+ONE_NH_RULE = 0.25  # a ranked county gets a note if one NH's removal lowers its drop this much
 
 e = html.escape
 
@@ -60,6 +61,11 @@ def qname(q):
 
 def pct(v, d=1):
     return "–" if v is None else f"{100 * v:.{d}f}%"
+
+
+def pct_m(v, d=1):
+    """Percent with a true minus sign."""
+    return pct(v, d).replace("-", "−")
 
 
 def signed(v, d=1):
@@ -163,7 +169,7 @@ def gather(con):
     d["stab"] = stab
 
     top = sorted(shown, key=lambda g: -shown[g]["weekend_drop"])[:10]
-    d["loo"] = {r["county"]: r for r in leave_one_out(con, STATE, latest, top)}
+    d["loo"] = {r["county"]: r for r in leave_one_out(con, STATE, latest, sorted(shown))}
     d["top10"] = top
 
     st = d["state"][latest]
@@ -176,12 +182,18 @@ def gather(con):
         [STATE, latest]).fetchone()
     d["admin_share"] = 1 - st["weekend_drop"] / st["weekend_drop_all_staff"]
     d["val"] = {q: validated_nhs(q) for q in ("2025Q2", "2026Q2")}
-    sf = d["loo"].get("San Francisco")
-    d["notes"] = {}
-    if sf:
-        d["notes"]["San Francisco"] = (
-            f"San Francisco's weekend drop depends heavily on one nursing home. Without it, the "
-            f"county's drop is {pct(sf['low'])}, and the median NH's drop is {pct(sf['median_nh'])}.")
+    # One-NH rule: if removing one NH lowers a ranked county's weekend drop by a quarter or
+    # more, the county page says so.
+    d["notes"], d["one_nh"] = {}, []
+    for g, r in sorted(d["loo"].items(), key=lambda kv: -(kv[1]["drop"] - kv[1]["low"]) / kv[1]["drop"]):
+        fall = (r["drop"] - r["low"]) / r["drop"]
+        if fall >= ONE_NH_RULE:
+            d["one_nh"].append((g, r, fall))
+            d["notes"][g] = (
+                f"{e(g)}'s weekend drop depends heavily on one nursing home. Without it, the "
+                f"county's drop is {pct_m(r['low'])}"
+                + (" (weekend hours slightly above weekday hours)" if r["low"] < 0 else "")
+                + f", and the median NH's drop is {pct_m(r['median_nh'])}.")
     d["left_out_total"] = sum(d["state"][q]["nursing_homes_left_out"] for q in quarters)
     return d
 
@@ -349,7 +361,7 @@ def home(d):
 <section><div class="wrap">
   <p>I checked my calculations against the Long Term Care Community Coalition's published
   figures. They matched for every {STATE_NAME} nursing home in {qname('2025Q2')} and
-  {qname('2026Q2')}. <a href="method.html#validation">See the check</a></p>
+  {qname('2026Q2')}. <a href="validation.html">See the check</a></p>
 </div></section>
 <script>
 const q = document.getElementById('q'), items = [...document.querySelectorAll('#list li')];
@@ -541,7 +553,9 @@ def method(d):
   facility ID. In {qname('2025Q2')} ({d['val']['2025Q2']:,} NHs) and {qname('2026Q2')}
   ({d['val']['2026Q2']:,} NHs), every NH matched on every measure: residents, total nurse hours,
   RN hours, hands-on hours and agency share. I did not adjust any of my numbers to make them match.</p>
-  <p><a href="validation/ca-2026q2.html">See the full {qname('2026Q2')} check</a></p>
+  <p>This shows my calculations match LTCCC's. It does not show that nursing homes reported
+  correct hours to CMS. LTCCC did not review or endorse this project.</p>
+  <p><a href="validation.html">See the full check</a></p>
 </div></section>
 
 <section id="weekend" class="alt"><div class="wrap">
@@ -598,8 +612,15 @@ def method(d):
     <li><b>Bad days and HPRD trend rankings are unstable.</b> Rank correlation: bad days
     {s['bad_day_share'][0]:.2f}–{s['bad_day_share'][1]:.2f}, HPRD trend
     {s['hprd_trend'][0]:.2f}–{s['hprd_trend'][1]:.2f}. So I show their values without ranks.</li>
-    <li><b>Some top-10 weekend drop counties depend on one NH.</b> I removed each NH in turn:
-    <ul>{''.join(loo_lines)}</ul></li>
+    <li><b>Some counties' weekend drop depends on one NH.</b> For each of the {d['n_shown']} ranked
+    counties, I recalculated the weekend drop without each NH in turn. <b>Rule:</b> if removing
+    one NH lowers a county's weekend drop by a quarter or more, its county page says the drop
+    depends heavily on one nursing home. This applies to {len(d['one_nh'])} counties:
+    <table><thead><tr><th>County</th><th class=n>NHs</th><th class=n>Weekend drop</th>
+    <th class=n>Without one NH</th><th class=n>Fall</th></tr></thead><tbody>
+    {''.join(f"<tr><td><a href='county/{slug(g)}.html'>{e(g)}</a></td><td class=n>{r['nursing_homes']}</td><td class=n>{pct_m(r['drop'])}</td><td class=n>{pct_m(r['low'])}</td><td class=n>{fall:.0%}</td></tr>" for g, r, fall in d['one_nh'])}
+    </tbody></table>
+    In the top 10:<ul>{''.join(loo_lines)}</ul></li>
   </ul>
 </div></section>
 
@@ -683,6 +704,152 @@ def data_page(d, files):
     return page("Data and citation", body, 0, "data")
 
 
+def validation_data(con, d):
+    """Both LTCCC checks: my state figures (all reported days, the way LTCCC counts),
+    LTCCC's state figures rebuilt from its file, and the NH-by-NH differences."""
+    from nhindex import validate as v
+    from nhindex.validate_report import target_rows
+    out = {}
+    for q in ("2025Q2", "2026Q2"):
+        path = ROOT / "docs" / "validation" / f"ltccc-{STATE}-{q}.csv"
+        with path.open() as f:
+            rows = list(csv.DictReader(f))
+        F = lambda r, k: float(r[k])
+        lt_census = sum(F(r, "ltccc_census") for r in rows)
+        lt_hours = sum(F(r, "ltccc_total_hours") for r in rows)
+        lt = {"nursing_homes": len(rows), "avg_residents": lt_census,
+              "total_hprd": lt_hours / lt_census,
+              "rn_hprd": sum(F(r, "ltccc_rn_hprd") * F(r, "ltccc_census") for r in rows) / lt_census,
+              "care_hprd": sum(F(r, "ltccc_care_hprd") * F(r, "ltccc_census") for r in rows) / lt_census,
+              "agency_share": sum(F(r, "ltccc_contract_share") * F(r, "ltccc_total_hours")
+                                  for r in rows) / lt_hours}
+        mine = v.state_measures(con, q, STATE)
+        diffs = {k[5:]: max(abs(F(r, k)) for r in rows) for k in rows[0] if k.startswith("diff_")}
+        n_diff = {k[5:]: sum(abs(F(r, k)) > 1e-9 for r in rows) for k in rows[0] if k.startswith("diff_")}
+        lt_file = ROOT / "data" / "external" / "ltccc" / f"PBJ-Nurse-Q{q[5]}-{q[:4]}.xlsx"
+        out[q] = {"mine": mine, "ltccc": lt, "max_diff": diffs, "n_diff": n_diff,
+                  "matched": len(rows), "file": lt_file.name,
+                  "sha": v.sha256(lt_file)[:16] if lt_file.exists() else None,
+                  "site": d["state"][q]}
+    targets = v.load_targets(ROOT / "validation" / "targets" / f"{STATE}-2026Q2.toml")
+    out["targets"] = target_rows(out["2026Q2"]["mine"], targets)
+    return out
+
+
+VAL_MEASURES = [("nursing_homes", "Nursing homes", lambda x: f"{x:,.0f}"),
+                ("avg_residents", "Average residents per day", lambda x: f"{x:,.1f}"),
+                ("total_hprd", "Total nurse hours per resident day", lambda x: f"{x:.4f}"),
+                ("rn_hprd", "Registered nurse hours per resident day", lambda x: f"{x:.4f}"),
+                ("care_hprd", "Hands-on nurse hours per resident day", lambda x: f"{x:.4f}"),
+                ("agency_share", "Agency (contract) share of all nurse hours", lambda x: pct(x, 3))]
+
+
+def validation_page(con, d):
+    vd = validation_data(con, d)
+    blocks = []
+    for q in ("2025Q2", "2026Q2"):
+        x = vd[q]
+        trs = "".join(f"<tr><td>{lab}</td><td class=n>{f(x['mine'][k])}</td>"
+                      f"<td class=n>{f(x['ltccc'][k])}</td></tr>" for k, lab, f in VAL_MEASURES)
+        worst = max(x["max_diff"].values())
+        any_diff = sum(x["n_diff"].values())
+        blocks.append(f"""<h3>{qname(q)}: {x['matched']:,} of {x['matched']:,} NHs match</h3>
+  <p>I matched every NH on its CMS facility ID, with none left over in either file. On each of
+  the {len(x['n_diff'])} measures compared NH by NH, {any_diff} NHs differ: the largest
+  difference is {'below 0.000000001' if worst < 1e-9 else f'{worst:.2g}'}, which is computer
+  rounding, not a real difference.</p>
+  <table><thead><tr><th>State figure</th><th class=n>Mine</th><th class=n>LTCCC</th></tr></thead>
+  <tbody>{trs}</tbody></table>""")
+    trs = "".join(f"<tr><td>{e(t['Measure'])}</td><td class=n>{e(t['My number'])}</td>"
+                  f"<td class=n>{e(t['Published'])}</td><td>{e(t['Source'])}</td>"
+                  f"<td>{e(t['Result'])}</td></tr>" for t in vd["targets"])
+    n_ok = sum(t["Result"] == "Matches" for t in vd["targets"])
+    cmp_rows = "".join(
+        f"<tr><td>{qname(q)}</td><td class=n>{vd[q]['mine']['nursing_homes']:,}</td>"
+        f"<td class=n>{vd[q]['site']['nursing_homes']:,}</td>"
+        f"<td class=n>{vd[q]['mine']['care_hprd']:.4f}</td>"
+        f"<td class=n>{vd[q]['site']['hands_on_hprd']:.4f}</td></tr>" for q in ("2025Q2", "2026Q2"))
+    src = "".join(f"<li>LTCCC, Nursing Home Staffing {qname(q)}: file <code>{vd[q]['file']}</code>"
+                  + (f" (SHA-256 {vd[q]['sha']}…)" if vd[q]['sha'] else "") + "</li>"
+                  for q in ("2025Q2", "2026Q2"))
+    body = f"""
+<section class="hero small"><div class="wrap">
+  <p class="kicker"><a href="method.html#validation">Method</a> · Validation</p>
+  <h1>My calculations match LTCCC's for every {STATE_NAME} nursing home</h1>
+  <p class="lede">Before publishing, I checked my calculations against figures published by
+  the Long Term Care Community Coalition (LTCCC), a nonprofit that works from the same federal
+  data.</p>
+  <div class="pair compact">
+    <div><b>{vd['2025Q2']['matched']:,} of {vd['2025Q2']['matched']:,}</b><span>NHs match,
+      {qname('2025Q2')}</span></div>
+    <div><b>{vd['2026Q2']['matched']:,} of {vd['2026Q2']['matched']:,}</b><span>NHs match,
+      {qname('2026Q2')}</span></div>
+  </div>
+  <p class="caveat">This shows my calculations match LTCCC's. It does not show that nursing
+  homes reported correct hours to CMS. LTCCC did not review or endorse this project.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What I compared</h2>
+  <p><b>My figures</b> come from the CMS Payroll Based Journal: the hours each NH's nursing staff
+  were paid to work, day by day. <b>LTCCC's figures</b> come from the same data, published for
+  every NH each quarter on nursinghome411.org.</p>
+  <p>Both use the same definition of total nurse staffing: registered nurses (including the
+  director of nursing and RNs with admin duties), licensed practical nurses (including those
+  with admin duties), certified nurse aides, aides in training and medication aides. Every rate
+  is total hours divided by total resident days.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Results</h2>
+  {''.join(blocks)}
+  <h3>Published state figures, {qname('2026Q2')}</h3>
+  <p>{n_ok} of {len(vd['targets'])} published state figures match mine, rounded to the same
+  number of decimals.</p>
+  <table><thead><tr><th>Measure</th><th class=n>Mine</th><th class=n>Published</th>
+  <th>Source</th><th>Result</th></tr></thead><tbody>{trs}</tbody></table>
+</div></section>
+
+<section id="differ"><div class="wrap">
+  <h2>Why these figures differ slightly from the rest of the site</h2>
+  <p>To compare like with like, this check counts the way LTCCC does: <b>every reported day of
+  every NH</b>. The rest of the site leaves out unreported days (days with residents but no
+  nurse hours) and NHs missing more than 10% of their days in a quarter. So the site's figures
+  differ slightly from the ones on this page.</p>
+  <table><thead><tr><th>Quarter</th><th class=n>NHs, this check</th><th class=n>NHs, site</th>
+  <th class=n>Hands-on hours, this check</th><th class=n>Hands-on hours, site</th></tr></thead>
+  <tbody>{cmp_rows}</tbody></table>
+  <p class="note">Hands-on hours are per resident per day.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>What usually makes figures differ, and why they didn't here</h2>
+  <ol>
+    <li><b>Different data releases.</b> CMS sometimes republishes a quarter with corrections.
+    Because every NH matches, my download and LTCCC's file come from the same release.</li>
+    <li><b>Different job categories.</b> Both use the same eight categories.</li>
+    <li><b>Different resident counts.</b> Both divide each quarter's totals by its calendar days.</li>
+    <li><b>Facility IDs damaged in a spreadsheet.</b> CMS facility IDs are six characters, and some
+    have a letter (such as 05A364). Treated as numbers, they lose leading zeros and stop matching.
+    I keep IDs as text, and every NH matched.</li>
+    <li><b>Removing unusual values.</b> I flag unusual days but never delete them. My totals include
+    them and still match, so LTCCC's figures include them too.</li>
+  </ol>
+  <p><b>I did not adjust any of my numbers to make them match.</b></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Sources</h2>
+  <ul>
+    <li>CMS, Payroll Based Journal Daily Nurse Staffing, data.cms.gov.</li>
+    {src}
+    <li>NursingHomeClear: the published state figures for weekday and weekend hours, weekend drop
+    and agency share.</li>
+  </ul>
+</div></section>
+"""
+    return page("Validation", body, 0, "method")
+
 # --------------------------------------------------------------------------- build
 
 def write_downloads(con, d, out):
@@ -738,6 +905,8 @@ p,li{max-width:70ch}
 .pair div{border-top:4px solid var(--ink);padding-top:10px}
 .pair div:first-child{border-color:#f47230}.pair div:last-child{border-color:#257de0}
 .pair b{display:block;font-size:clamp(40px,9vw,60px);line-height:1;font-weight:800;letter-spacing:-.02em}
+.pair.compact div{border-color:var(--ink)!important}
+.pair.compact b{font-size:clamp(26px,6.5vw,44px);white-space:nowrap}
 .pair span{display:block;font-size:15px;color:var(--slate);margin-top:6px}
 .plabel{font-size:16px;margin:18px 0 0;color:var(--slate)}
 .flag{font-size:14px;margin:10px 0 0;border-left:4px solid var(--yel);padding-left:10px}
@@ -782,6 +951,11 @@ def main():
     (SITE / "index.html").write_text(home(d))
     (SITE / "method.html").write_text(method(d))
     (SITE / "data.html").write_text(data_page(d, files))
+    (SITE / "validation.html").write_text(validation_page(con, d))
+    old = SITE / "validation" / "ca-2026q2.html"
+    if old.exists():
+        old.unlink()
+        old.parent.rmdir()
     cdir = SITE / "county"
     cdir.mkdir(exist_ok=True)
     for old in cdir.glob("*.html"):
