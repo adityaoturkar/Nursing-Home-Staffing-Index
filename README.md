@@ -174,6 +174,22 @@ SELECT provname, work_date, census, nurse_with_admin_hours, flag_reasons
 FROM pbj_daily WHERE flag_any ORDER BY work_date;
 ```
 
+## License
+
+| What | License | File |
+|---|---|---|
+| Code: everything in `src/`, `scripts/` and `tests/`, and the website's style sheet and scripts | MIT | [LICENSE](LICENSE) |
+| Results and writing: the results CSV files (`docs/analysis/signals.csv`, `site/downloads/`), the charts (`docs/analysis/charts/`), the website's text, and the reports in `docs/` | CC BY 4.0 | [LICENSE-DATA](LICENSE-DATA) |
+
+**How to credit me:** "Aditya Oturkar, Nursing Home Staffing Index: California, Version 1
+(2026), licensed under CC BY 4.0." Add a link to the index, and say if you changed anything.
+
+**Data that is not mine:** the original data come from the Centers for Medicare & Medicaid
+Services (Payroll Based Journal and Provider Information) and the US Department of
+Agriculture (Rural-Urban Continuum Codes). The validation files also contain figures
+published by the Long Term Care Community Coalition (LTCCC). None of these are my work,
+and my licenses do not cover them: use them under their publishers' own terms.
+
 ## Next steps
 
 - [ ] Approve the headline finding and its wording

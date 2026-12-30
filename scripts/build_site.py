@@ -237,6 +237,7 @@ def page(title, body, depth=0, current=""):
   {e(VERSION_NOTE)}</p>
   <p><a href="{up}method.html#report-error">Report an error</a> ·
   <a href="{up}data.html#cite">How to cite</a> ·
+  <a href="{up}data.html#license">License</a> ·
   <a href="{up}data.html#contact">Contact</a></p>
 </div></footer>
 </body>
@@ -492,6 +493,9 @@ def method(d):
   <h1>Method</h1>
   <p class="lede">How I built the index, the rules I used, the tests I ran (including the
   ones that weakened a finding), and what the index cannot tell you.</p>
+  <p class="caveat">This is version 1. I checked the calculations against LTCCC's published
+  figures. The method has not yet had an outside expert review, and
+  <a href="data.html#contact">I welcome one</a>.</p>
   <nav class="toc"><a href="#sources">Sources</a><a href="#signals">The four signals</a>
   <a href="#rules">Rules</a><a href="#validation">Validation</a><a href="#weekend">Weekend drop</a><a href="#tests">Tests</a>
   <a href="#limits">Known limits</a><a href="#report-error">Report an error</a>
@@ -690,11 +694,28 @@ def data_page(d, files):
 </div></section>
 <section id="cite" class="alt"><div class="wrap">
   <h2>How to cite</h2>
-  <p class="cite">{AUTHOR}. {year}. <i>Nursing Home Staffing Index: {STATE_NAME}, Version 1.</i>
+  <p class="cite">Oturkar, A. ({year}). <i>Nursing Home Staffing Index: {STATE_NAME}, Version 1.</i>
   Data: CMS Payroll Based Journal, {qname(d['quarters'][0])} to {qname(L)}.
   {placeholder(SITE_URL)}. {placeholder(DOI)}.</p>
 </div></section>
-<section id="contact"><div class="wrap">
+<section id="license"><div class="wrap">
+  <h2>License</h2>
+  <ul>
+    <li><b>My results and writing</b>, the download on this page, the charts, the text of this
+    website and my reports, are licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0
+    (CC BY 4.0)</a>. You may share and adapt them, including commercially, if you credit me.</li>
+    <li><b>My code</b>, which builds the index and this website, is licensed under the MIT License.</li>
+  </ul>
+  <p><b>How to credit me:</b> "{AUTHOR}, Nursing Home Staffing Index: {STATE_NAME},
+  Version 1 ({date.today().year}), licensed under CC BY 4.0." Add a link to the index, and say
+  if you changed anything. For research, use the <a href="#cite">citation above</a>.</p>
+  <p><b>Data that is not mine:</b> the original data come from the Centers for Medicare &amp;
+  Medicaid Services (CMS) and the US Department of Agriculture (USDA). They are not my work,
+  and my licenses do not cover them. The same goes for the Long Term Care Community Coalition's
+  figures on the validation page.</p>
+</div></section>
+<section id="contact" class="alt"><div class="wrap">
   <h2>Contact</h2>
   <p>Questions, corrections or uses of the index: {placeholder(CONTACT_URL)}</p>
   <p class="note">This site sets no cookies and loads nothing from other sites.
