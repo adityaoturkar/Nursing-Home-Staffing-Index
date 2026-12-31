@@ -1,4 +1,4 @@
-# Project 1  Nursing Home Staffing Index
+# Nursing Home Staffing Index
 
 **Website:** https://adityaoturkar.github.io/Nursing-Home-Staffing-Index/
 **DOI:** [10.5281/zenodo.25776429](https://doi.org/10.5281/zenodo.25776429)
@@ -19,7 +19,7 @@
 
  Counties are ranked on weekend drop and agency use. Bad days and HPRD trend are shown as values, without county ranks.
 
-**Scope:** The index will cover every state. Version 1 covers California only and ranks its counties by weekend drop and agency use; the other states come next (planned for February 2027). The pipeline is already built for this: the states are a setting in `nhindex.toml`, not fixed in the code.
+**Scope:** The index will cover every state. Version 1 covers California only and ranks its counties by weekend drop and agency use. Other states may follow. The pipeline is already built for this: the states are a setting in `nhindex.toml`, not fixed in the code.
 
 The index does not rate individual nursing homes or show whether any of them broke a rule. It is free, and its method and code are public.
 
@@ -33,22 +33,14 @@ The index does not rate individual nursing homes or show whether any of them bro
 | **What I get** | Raw daily rows | Finished averages and rankings |
 | **How I use it** | Build my own index from it | Check my results against it |
 
-## Goals
-
-- Publish version 1 (California) soon, as a free public website with its method and code open.
-- Be cited by researchers and reporters, and used by policymakers.
-- Make every figure checkable: each one shows how many nursing homes (NHs) it covers, and is
-  checked against an independent source before it is published.
-- Extend the index to every state (planned for February 2027).
-
 ## What I've done so far
 
 - Built a Python data pipeline that downloads the last 8 quarters of CMS
   staffing data for California and stored it in a DuckDB database
   (see [docs/pipeline.md](docs/pipeline.md)).
 - Checked the data quarter by quarter (see [docs/data_check.md](docs/data_check.md)).
-- Checked weekday and weekend hours by hand for 5 NHs in Excel; they match the pipeline
-  exactly (see [docs/validation/hand-check-CA-2025Q2.xlsx](docs/validation/hand-check-CA-2025Q2.xlsx)).
+- Checked weekday and weekend hours for 5 NHs in a separate spreadsheet; they match the
+  pipeline exactly.
 - Checked California Q2 2026 against LTCCC's published file: all 1,146 nursing homes
   match exactly, and all 8 published state figures match
   (see [docs/validation/ltccc-CA-2026Q2.md](docs/validation/ltccc-CA-2026Q2.md)).
@@ -60,8 +52,8 @@ The index does not rate individual nursing homes or show whether any of them bro
   definitions (see [docs/data_dictionary.md](docs/data_dictionary.md)).
 - Calculated the four signals for every California county, for rural and urban counties
   and for the state, over 8 quarters, with charts
-  (see [docs/analysis/signals-CA.md](docs/analysis/signals-CA.md); rules in the
-  [one-page design](docs/superpowers/specs/2026-12-26-signals-design.md)). The report
+  (see [docs/analysis/signals-CA.md](docs/analysis/signals-CA.md); the rules are on the
+  site's [Method page](https://adityaoturkar.github.io/Nursing-Home-Staffing-Index/method.html#rules)). The report
   includes checks on the results: each top-10 county with one NH removed, all nurse staff
   vs hands-on only, and how much the county rankings change from quarter to quarter.
 - Stress-tested the rural vs urban differences: median NH, one NH removed, the 3 and 5 most
@@ -101,7 +93,7 @@ uv run pytest
 uv run nhindex validate --quarter 2026Q2 --ltccc-file data/external/ltccc/PBJ-Nurse-Q2-2026.xlsx
 uv run nhindex validate --quarter 2025Q2 --ltccc-file data/external/ltccc/PBJ-Nurse-Q2-2025.xlsx
 
-# Hand check: daily rows for chosen NHs, with Excel formulas -> docs/validation/
+# Separate spreadsheet check: daily rows for chosen NHs, with Excel formulas -> data/validation/
 uv run python scripts/hand_check.py --quarter 2025Q2 555929 05A027 056055 555642 555516
 
 # The four signals -> docs/analysis/signals-CA.md and signals.csv
@@ -111,7 +103,7 @@ uv run nhindex signals --no-save  # while the database is open in the DuckDB vie
 # Stress-test the rural vs urban findings -> docs/analysis/rural-agency-check-CA.md
 uv run python scripts/rural_agency_check.py   # after `nhindex signals` has saved its tables
 
-# The website -> site/ (local; nothing is published)
+# The website -> site/ (GitHub Pages publishes it when site/ changes on main)
 uv run python scripts/build_site.py    # after `nhindex signals` has saved its tables
 uv run python scripts/check_site.py    # recalculates every number on the site from the database
 open site/index.html
@@ -210,6 +202,6 @@ and my licenses do not cover them: use them under their publishers' own terms.
 
 ## Next steps
 
-- [ ] Approve the headline finding and its wording
-- [ ] Publish the California site: the signals by county, the method and the validation page
-- [ ] Add the other states (planned for February 2027)
+- [x] Approve the headline finding and its wording
+- [x] Publish the California site: the signals by county, the method and the validation page
+- [ ] Other states may follow

@@ -1,6 +1,6 @@
 # Do my numbers match? California, Q2 2026 (April–June 2026)
 
-*Checked December 29, 2026. Part of the Nursing Home Staffing Index.*
+*Checked December 30, 2026. Part of the Nursing Home Staffing Index.*
 
 Before I publish anything about nursing home staffing, I check my numbers
 against other groups that analyze the same federal data. If two independent
@@ -84,33 +84,6 @@ A difference smaller than about 0.000000001 is not a real difference. It is
 the last-digit rounding every computer makes when it adds up millions of
 decimal numbers, and it changes in the 12th decimal place or later.
 
-### The 20 nursing homes with the biggest differences
-
-| Facility ID | Nursing home | My total HPRD | LTCCC total HPRD | Difference | Census difference |
-|---|---|---|---|---|---|
-| 555069 | WESTERN CONVALESCENT HOSPITAL | 5.5332 | 5.5332 | < 0.000000001 | 0 |
-| 555879 | ALL SAINT'S MAUBERT | 7.9170 | 7.9170 | < 0.000000001 | 0 |
-| 055104 | SUNSET MANOR CONV HOSP | 4.4724 | 4.4724 | < 0.000000001 | 0 |
-| 055169 | JEWISH HOME & REHAB CENTER D/P SNF | 5.0509 | 5.0509 | < 0.000000001 | 0 |
-| 056198 | KIT CARSON NURSING & REHABILITATION CENTER | 5.8470 | 5.8470 | < 0.000000001 | 0 |
-| 056388 | PARADISE VALLEY HEALTH CARE | 5.1183 | 5.1183 | < 0.000000001 | 0 |
-| 05A364 | VILLA SIENA | 5.6480 | 5.6480 | < 0.000000001 | 0 |
-| 555255 | EAST LOS ANGELES DOCTORS HOSP | 8.4585 | 8.4585 | < 0.000000001 | 0 |
-| 555268 | SPRING LAKE VILLAGE | 5.2072 | 5.2072 | < 0.000000001 | 0 |
-| 555363 | LINCOLN GLEN SKILLED NURSING | 4.8837 | 4.8837 | < 0.000000001 | 0 |
-| 555427 | OCEAN VIEW POST ACUTE | 4.1894 | 4.1894 | < 0.000000001 | 0 |
-| 555441 | MEMORIAL HOSPITAL OF GARDENA D/P SNF | 9.5462 | 9.5462 | < 0.000000001 | 0 |
-| 555516 | JEROLD PHELPS COMM HOSP SNF | 9.3569 | 9.3569 | < 0.000000001 | 0 |
-| 555610 | EMANATE HEALTH INTER-COMMUNITY HOSPITAL- D/P SNF | 7.2613 | 7.2613 | < 0.000000001 | 0 |
-| 555742 | DESERT MOUNTAIN CARE CENTER | 5.3489 | 5.3489 | < 0.000000001 | 0 |
-| 555775 | BAYSHIRE RANCHO MIRAGE | 4.6084 | 4.6084 | < 0.000000001 | 0 |
-| 555792 | SUNNYVALE POST-ACUTE CENTER | 4.0063 | 4.0063 | < 0.000000001 | 0 |
-| 555826 | THE REDWOODS, A COMMUNITY OF SENIORS | 5.1649 | 5.1649 | < 0.000000001 | 0 |
-| 555885 | SHERMAN OAKS HOSPITAL SNF DP | 8.8219 | 8.8219 | < 0.000000001 | 0 |
-| 555928 | RIDGEVIEW SKILLED NURSING FACILITY | 5.3523 | 5.3523 | < 0.000000001 | 0 |
-
-These are the nursing homes at the top of the list, but none of the differences is real: the largest is in the 12th decimal place or later. The order of this list is effectively random.
-
 ## 4. What could cause differences, and why I saw none
 
 Differences between two analyses of PBJ data usually come from one of these:
@@ -139,5 +112,5 @@ I did not adjust any of my numbers to make them match.
   [data.cms.gov](https://data.cms.gov/quality-of-care/payroll-based-journal-daily-nurse-staffing).
 - LTCCC, Nursing Home Staffing Q2 2026,
   file `PBJ-Nurse-Q2-2026.xlsx` (SHA-256 `002b0ae033d50335…`).
-- Nursing-home-level comparison for all 1,146 nursing homes:
-  [ltccc-CA-2026Q2.csv](ltccc-CA-2026Q2.csv).
+- Nursing-home-level comparison for all 1,146 nursing homes: saved as
+  `data/validation/ltccc-CA-2026Q2.csv` when the check runs. It is not part of this repository.

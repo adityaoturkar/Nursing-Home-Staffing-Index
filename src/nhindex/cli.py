@@ -20,6 +20,7 @@ RAW_DIR = ROOT / "data" / "raw"
 DB_PATH = ROOT / "data" / "nhindex.duckdb"
 REPORT_PATH = ROOT / "docs" / "data_check.md"
 VALIDATION_DIR = ROOT / "docs" / "validation"
+VALIDATION_DATA_DIR = ROOT / "data" / "validation"  # NH-by-NH comparisons, not in git
 ANALYSIS_DIR = ROOT / "docs" / "analysis"
 
 
@@ -140,7 +141,8 @@ def main(argv: list[str] | None = None) -> None:
         for state in settings.states:
             page = validate_report.write(
                 con, args.quarter, state, args.ltccc_file,
-                args.targets_dir / f"{state}-{args.quarter}.toml", VALIDATION_DIR)
+                args.targets_dir / f"{state}-{args.quarter}.toml", VALIDATION_DIR,
+                VALIDATION_DATA_DIR)
             print(f"Wrote {page}")
     elif args.cmd == "signals":
         from . import signals, signals_report

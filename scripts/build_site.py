@@ -96,7 +96,7 @@ def fetch(con, sql, params=()):
 
 def validated_nhs(quarter):
     """NHs matched to LTCCC in the saved comparison file. Refuses to build if any differ."""
-    path = ROOT / "docs" / "validation" / f"ltccc-{STATE}-{quarter}.csv"
+    path = ROOT / "data" / "validation" / f"ltccc-{STATE}-{quarter}.csv"
     with path.open() as f:
         rows = list(csv.DictReader(f))
     for r in rows:
@@ -324,7 +324,8 @@ def home(d):
     body = f"""
 <section class="hero"><div class="wrap">
   <p class="kicker">{STATE_NAME} · {qname(L)}</p>
-  <h1>Most rural {STATE_NAME} nursing homes use agency staff. Fewer than half of urban ones do.</h1>
+  <h1>Rural nursing homes in {STATE_NAME} have had fewer hands-on nursing hours per resident than
+  urban ones in every quarter since mid-2024, and more of them use agency staff.</h1>
   <h2 class="plabel">Hands-on nursing hours per resident per day</h2>
   <div class="pair">
     <div><b>{gr['hands_on_hprd']:.2f}</b><span>rural · {gr['nursing_homes']} NHs</span></div>
@@ -336,6 +337,8 @@ def home(d):
     <div><b>{a['any_u'] / a['n_u']:.0%}</b><span>urban · {a['any_u']:,} of {a['n_u']:,} NHs</span></div>
   </div>
   <p class="caveat">This does not adjust for residents' care needs or show why.</p>
+  <p class="note">I join Clipboard Health, a healthcare staffing company, in January 2027.
+  This project is independent. <a href="method.html#disclosure">Read the disclosure</a></p>
   <p class="more"><a href="method.html#tests">How I tested this finding</a></p>
 </div></section>
 
@@ -577,7 +580,7 @@ def method(d):
   <h2>Tests</h2>
   <h3>Do my numbers match an independent source?</h3>
   <p>Yes: see <a href="#validation">checked against published figures</a>. I also recalculated
-  the weekday and weekend figures for 5 NHs by hand in a spreadsheet, and they match.</p>
+  the weekday and weekend figures for 5 NHs in a separate spreadsheet, and they match.</p>
 
   <h3>Agency share, rural vs urban</h3>
   <p>In {qname(L)}, agency (contract) staff worked <b>{pct(a['rural'])}</b> of hands-on nursing
@@ -655,7 +658,9 @@ def method(d):
   <h2>About</h2>
   <p>I am {AUTHOR}. I built this index, its data pipeline and its tests. The code and method are
   public.</p>
-  <h3>Disclosure</h3>
+  <p>I used Claude Code, an AI coding tool, to write the code and help draft and check this
+  site. I set the questions and rules, and I am responsible for the results.</p>
+  <h3 id="disclosure">Disclosure</h3>
   <p>{e(DISCLOSURE)}</p>
 </div></section>
 """
@@ -736,7 +741,7 @@ def validation_data(con, d):
     from nhindex.validate_report import target_rows
     out = {}
     for q in ("2025Q2", "2026Q2"):
-        path = ROOT / "docs" / "validation" / f"ltccc-{STATE}-{q}.csv"
+        path = ROOT / "data" / "validation" / f"ltccc-{STATE}-{q}.csv"
         with path.open() as f:
             rows = list(csv.DictReader(f))
         F = lambda r, k: float(r[k])

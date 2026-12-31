@@ -167,7 +167,7 @@ Calendar days in a quarter are 90, 91 or 92 (91 for Q2). LTCCC divides by these 
 
 ### The four signals (`signals` table)
 
-All four use **hands-on hours** (`nurse_hands_on_hours`). Rules decided 2026-12-26; see `docs/superpowers/specs/2026-12-26-signals-design.md`.
+All four use **hands-on hours** (`nurse_hands_on_hours`). Rules decided 2026-12-26; they are listed on the site's Method page (`site/method.html#rules`).
 
 - **Counted day:** a day with residents (`census > 0`) and nurse hours. A day with residents but zero nurse hours is *unreported* and left out.
 - **Left out:** an NH-quarter whose counted days are fewer than 90% of the quarter's calendar days is left out of all four signals.
@@ -271,9 +271,9 @@ Facility figures published by the Long Term Care Community Coalition (LTCCC), re
 | `care_hprd` | `Total Nurse Care Staff HPRD (excl. Admin/DON)` | Hands-on nurse hours per resident day |
 | `contract_share` | `% Total Nurse Contract` | Contract share of total nurse hours |
 
-### Validation file `docs/validation/ltccc-CA-2026Q2.csv`
+### Validation file `data/validation/ltccc-CA-<quarter>.csv`
 
-One row per nursing home. For each measure there are three columns: `ours_<measure>`, `ltccc_<measure>` and `diff_<measure>` (= mine − LTCCC). The measures are `census`, `total_hours`, `total_hprd`, `rn_hprd`, `care_hprd` and `contract_share`, defined as in section 3. `flagged_days` is the number of the nursing home's days with `flag_any` true.
+Written by `nhindex validate`; not part of this repository. One row per nursing home. For each measure there are three columns: `ours_<measure>`, `ltccc_<measure>` and `diff_<measure>` (= mine − LTCCC). The measures are `census`, `total_hours`, `total_hprd`, `rn_hprd`, `care_hprd` and `contract_share`, defined as in section 3. `flagged_days` is the number of the nursing home's days with `flag_any` true.
 
 ---
 

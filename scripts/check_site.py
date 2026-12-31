@@ -20,7 +20,7 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-STATE = "CA"
+STATE, STATE_NAME = "CA", "California"
 MIN_NH = 3
 QN = {"Q1": "January–March", "Q2": "April–June", "Q3": "July–September", "Q4": "October–December"}
 
@@ -185,7 +185,7 @@ ALLOWED = re.compile(  # numbers that are dates, labels, rules or fixed text, no
 CONTEXT_OK = ("a quarter or more", "nursinghome411", "June 2026, ", "about 101,138", " 4.39 ", " 0.60 ", " 4.55 ", " 3.98 ", " 13% ", " 2.2% ", "eight categories", "05A364", "0.000000001", "6 measures", "0 NHs differ", "SHA-256", "Version 1", "2-digit", "5-digit", "codes ", "20-bed", "200-bed",
               "Rural-Urban Continuum Codes 2023", "Axis starts at", "1 = highest", "2026Q2 =",
               "1 − weekend", "1st =", "for example 2026Q2", "20% below", "more than 20%",
-              "10% of", "fewer than 3", "about 90", "5 NHs by hand", "the 5 ", "5 rural",
+              "10% of", "fewer than 3", "about 90", "5 NHs in a separate spreadsheet", "the 5 ", "5 rural",
               "1.0 means", "0 a complete", "Q3", "Q4", "Q1", "Q2", "4–9", "1–3")
 
 
@@ -212,6 +212,20 @@ def main():
     ov.expect(f"{ar / len(ru):.0%} rural · {ar} of {len(ru)} NHs", "rural NHs using agency")
     ov.expect(f"{au / len(ur):.0%} urban · {au:,} of {len(ur):,} NHs", "urban NHs using agency")
     ov.expect(f"covers {len(Q(L)):,} NHs in {qname(L)}", "state NH count")
+    # headline: both claims must hold in every quarter
+    def any_ag(g):
+        return sum(r["ctr"] > 0 for r in g) / len(g)
+    fewer = all(m_hprd(Q(q, rural=True)) < m_hprd(Q(q, rural=False)) for q in quarters)
+    more = all(any_ag(Q(q, rural=True)) > any_ag(Q(q, rural=False)) for q in quarters)
+    if fewer and more and quarters[0] == "2024Q3":
+        ov.expect(f"Rural nursing homes in {STATE_NAME} have had fewer hands-on nursing hours per "
+                  "resident than urban ones in every quarter since mid-2024, and more of them use "
+                  "agency staff.", "headline")
+    else:
+        ov.missing.append(f"headline no longer holds: fewer hours every quarter {fewer}, "
+                          f"more using agency every quarter {more}")
+    ov.expect("I join Clipboard Health, a healthcare staffing company, in January 2027. "
+              "This project is independent.", "overview disclosure line")
     for q in quarters:
         ov.expect(f"{qname(q)}{'*' if q == '2025Q4' else ''} {m_hprd(Q(q, rural=True)):.2f} "
                   f"{m_hprd(Q(q, rural=False)):.2f}", f"chart table {q}")
@@ -351,7 +365,7 @@ def main():
             me.expect(f"Nevada County ({len(nhs)} NHs), 1st: between {pct(drops[0])} and "
                       f"{pct(drops[-1])}", "Nevada test")
     for q in ("2025Q2", "2026Q2"):
-        with (ROOT / "docs" / "validation" / f"ltccc-{STATE}-{q}.csv").open() as f:
+        with (ROOT / "data" / "validation" / f"ltccc-{STATE}-{q}.csv").open() as f:
             n = sum(1 for _ in csv.DictReader(f))
         me.expect(f"{qname(q)} ({n:,} NHs)", f"LTCCC matched {q}")
     me.expect(f"{len(quarters)} quarters, {qname(quarters[0])} to {qname(L)}", "quarters covered")
@@ -359,7 +373,7 @@ def main():
     # ---- validation page: every NH matched, state figures recalculated from the daily rows
     va = page("validation.html")
     for q in ("2025Q2", "2026Q2"):
-        with (ROOT / "docs" / "validation" / f"ltccc-{STATE}-{q}.csv").open() as f:
+        with (ROOT / "data" / "validation" / f"ltccc-{STATE}-{q}.csv").open() as f:
             lt = list(csv.DictReader(f))
         assert all(abs(float(v)) <= 1e-9 for r in lt for k, v in r.items() if k.startswith("diff_")), q
         n = len(lt)
@@ -427,6 +441,9 @@ def main():
     dp.expect("I use GoatCounter to count visits and downloads. It sets no cookies.", "counting note")
     me.expect("I join Clipboard Health, a healthcare staffing company, on January 11, 2027.",
               "disclosure")
+    me.expect("I used Claude Code, an AI coding tool, to write the code and help draft and check "
+              "this site. I set the questions and rules, and I am responsible for the results.",
+              "AI tool note")
     problems = launch_problems()
 
     # ---- report

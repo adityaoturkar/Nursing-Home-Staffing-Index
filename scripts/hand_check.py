@@ -1,4 +1,4 @@
-"""Write a spreadsheet for checking weekday and weekend hands-on hours by hand.
+"""Write a separate spreadsheet for checking weekday and weekend hands-on hours.
 
 One sheet per nursing home with its daily rows, and a Summary sheet that shows the
 pipeline's figures next to Excel formulas that recompute them from those rows.
@@ -147,7 +147,8 @@ def main() -> None:
     summary.title = "Summary"
     last_rows = {p: home_sheet(wb, con, args.quarter, p) for p in args.homes}
     summary_sheet(summary, con, args.quarter, args.homes, last_rows)
-    out = args.out or ROOT / "docs" / "validation" / f"hand-check-CA-{args.quarter}.xlsx"
+    out = args.out or ROOT / "data" / "validation" / f"hand-check-CA-{args.quarter}.xlsx"
+    out.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out)
     print(f"Wrote {out}")
 

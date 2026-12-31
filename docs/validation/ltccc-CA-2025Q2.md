@@ -1,6 +1,6 @@
 # Do my numbers match? California, Q2 2025 (April–June 2025)
 
-*Checked December 29, 2026. Part of the Nursing Home Staffing Index.*
+*Checked December 30, 2026. Part of the Nursing Home Staffing Index.*
 
 Before I publish anything about nursing home staffing, I check my numbers
 against other groups that analyze the same federal data. If two independent
@@ -65,33 +65,6 @@ decimal numbers, and it changes in the 12th decimal place or later.
 
 **A note on LTCCC's file:** its agency (contract) share column is written as a percentage in this file (3.87 for 3.87%), not as a fraction (0.0387) as in other quarters. I read it as a percentage before comparing. My own numbers are unchanged.
 
-### The 20 nursing homes with the biggest differences
-
-| Facility ID | Nursing home | My total HPRD | LTCCC total HPRD | Difference | Census difference |
-|---|---|---|---|---|---|
-| 555730 | FOOTHILL REGIONAL MEDICAL CENTER D/P SNF | 11.3515 | 11.3515 | < 0.000000001 | < 0.000000001 |
-| 056407 | ALL SAINTS HEALTHCARE SUBACUTE | 10.1592 | 10.1592 | < 0.000000001 | < 0.000000001 |
-| 555587 | TOTALLY KIDS REHABILITATION HOSPITAL - D/P SNF | 10.0688 | 10.0688 | < 0.000000001 | < 0.000000001 |
-| 056182 | GOLDEN HILL POST ACUTE | 22.1202 | 22.1202 | < 0.000000001 | < 0.000000001 |
-| 555654 | PRESBYTERIAN INTERCOMM HOSP DP/SNF | 10.4761 | 10.4761 | < 0.000000001 | < 0.000000001 |
-| 555883 | WEST ANAHEIM MEDICAL CENTER D/P SNF | 10.9027 | 10.9027 | < 0.000000001 | < 0.000000001 |
-| 555731 | DEPT OF STATE HOSPITALS - METROPOLITAN  SNF | 10.4578 | 10.4578 | < 0.000000001 | < 0.000000001 |
-| 555727 | LAUREL CREEK HEALTH CENTER | 5.9875 | 5.9875 | < 0.000000001 | < 0.000000001 |
-| 056066 | WOODLAND CARE CENTER | 3.8055 | 3.8055 | < 0.000000001 | < 0.000000001 |
-| 555206 | BOULDER CREEK POST ACUTE | 3.7756 | 3.7756 | < 0.000000001 | < 0.000000001 |
-| 055293 | SANTA ANITA CONVALESCENT HOSPITAL | 4.1279 | 4.1279 | < 0.000000001 | < 0.000000001 |
-| 555286 | NEW ORANGE HILLS | 4.9813 | 4.9813 | < 0.000000001 | < 0.000000001 |
-| 555503 | ROYAL OAKS MANOR-BRADBURY OAKS | 4.7913 | 4.7913 | < 0.000000001 | < 0.000000001 |
-| 056076 | ANAHEIM TERRACE CARE CENTER | 3.7536 | 3.7536 | < 0.000000001 | < 0.000000001 |
-| 555825 | SAN MARINO HEALTHCARE CENTER | 4.0222 | 4.0222 | < 0.000000001 | < 0.000000001 |
-| 555911 | GLENDALE ADVENTIST MEDICAL CENTER DP/SNF | 7.1634 | 7.1634 | < 0.000000001 | < 0.000000001 |
-| 555815 | TOTALLY KIDS SPECIALTY HEALTHCARE - SUN VALLEY | 10.3949 | 10.3949 | < 0.000000001 | < 0.000000001 |
-| 055684 | THE CALIFORNIAN | 4.7660 | 4.7660 | < 0.000000001 | < 0.000000001 |
-| 055816 | CHAPMAN CARE CENTER | 6.1226 | 6.1226 | < 0.000000001 | < 0.000000001 |
-| 555757 | MILPITAS CARE CENTER | 4.0901 | 4.0901 | < 0.000000001 | < 0.000000001 |
-
-These are the nursing homes at the top of the list, but none of the differences is real: the largest is in the 12th decimal place or later. The order of this list is effectively random.
-
 ## 3. What could cause differences, and why I saw none
 
 Differences between two analyses of PBJ data usually come from one of these:
@@ -120,5 +93,5 @@ I did not adjust any of my numbers to make them match.
   [data.cms.gov](https://data.cms.gov/quality-of-care/payroll-based-journal-daily-nurse-staffing).
 - LTCCC, Nursing Home Staffing Q2 2025,
   file `PBJ-Nurse-Q2-2025.xlsx` (SHA-256 `539afeacf4f23e9d…`).
-- Nursing-home-level comparison for all 1,141 nursing homes:
-  [ltccc-CA-2025Q2.csv](ltccc-CA-2025Q2.csv).
+- Nursing-home-level comparison for all 1,141 nursing homes: saved as
+  `data/validation/ltccc-CA-2025Q2.csv` when the check runs. It is not part of this repository.

@@ -1,7 +1,6 @@
 """The four staffing signals, per county, state and quarter.
 
-Rules (decided with the user, 2026-12-26; see
-docs/superpowers/specs/2026-12-26-signals-design.md):
+Rules (decided 2026-12-26; also listed on the site's Method page):
 
 - Every signal uses hands-on hours (`nurse_hands_on_hours`).
 - A day is *counted* if it has residents and nurse hours. Days with residents

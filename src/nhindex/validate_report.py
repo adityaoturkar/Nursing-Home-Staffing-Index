@@ -122,14 +122,6 @@ def render(con, quarter: str, state: str, ltccc_file: Path, targets: dict | None
         "Difference": signed((ours[k] - lt[k]) * (100 if u == "share" else 1), d),
     } for label, k, u, d in side]
 
-    top = [{
-        "Facility ID": r["provnum"],
-        "Nursing home": r["provname"],
-        "My total HPRD": f"{r['ours_total_hprd']:.4f}",
-        "LTCCC total HPRD": f"{r['ltccc_total_hprd']:.4f}",
-        "Difference": sci(abs(r["diff_total_hprd"])),
-        "Census difference": sci(abs(r["diff_census"])),
-    } for r in fac[:20]]
 
     stat_rows = [{
         "Measure": s["measure"],
@@ -214,12 +206,6 @@ A difference smaller than about 0.000000001 is not a real difference. It is
 the last-digit rounding every computer makes when it adds up millions of
 decimal numbers, and it changes in the 12th decimal place or later.
 {pct_note}
-### The 20 nursing homes with the biggest differences
-
-{md_table(top)}
-
-{"These are the nursing homes at the top of the list, but none of the differences is real: the largest is in the 12th decimal place or later. The order of this list is effectively random." if all_exact else ""}
-
 ## {4 if all_targets else 3}. What could cause differences, and why I saw none
 
 Differences between two analyses of PBJ data usually come from one of these:
@@ -248,17 +234,19 @@ I did not adjust any of my numbers to make them match.
   [data.cms.gov](https://data.cms.gov/quality-of-care/payroll-based-journal-daily-nurse-staffing).
 - LTCCC, Nursing Home Staffing {qt.split(' (')[0]},
   file `{ltccc_file.name}` (SHA-256 `{v.sha256(ltccc_file)[:16]}…`).
-- Nursing-home-level comparison for all {match['matched']:,} nursing homes:
-  [{csv_name}]({csv_name}).
+- Nursing-home-level comparison for all {match['matched']:,} nursing homes: saved as
+  `data/validation/{csv_name}` when the check runs. It is not part of this repository.
 """
 
 
 def write(con, quarter: str, state: str, ltccc_file: Path, targets_path: Path | None,
-          out_dir: Path) -> Path:
+          out_dir: Path, csv_dir: Path) -> Path:
+    """Write the report (Markdown) to out_dir and the NH-by-NH comparison to csv_dir."""
     targets = v.load_targets(targets_path) if targets_path and targets_path.exists() else None
     base = f"ltccc-{state}-{quarter}"
     fac = v.facility_comparison(con, quarter, (state,))
-    write_facility_csv(fac, out_dir / f"{base}.csv")
+    csv_dir.mkdir(parents=True, exist_ok=True)
+    write_facility_csv(fac, csv_dir / f"{base}.csv")
     page = out_dir / f"{base}.md"
     page.write_text(render(con, quarter, state, ltccc_file, targets, f"{base}.csv"))
     return page
