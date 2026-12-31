@@ -97,6 +97,10 @@ def fetch(con, sql, params=()):
 def validated_nhs(quarter):
     """NHs matched to LTCCC in the saved comparison file. Refuses to build if any differ."""
     path = ROOT / "data" / "validation" / f"ltccc-{STATE}-{quarter}.csv"
+    if not path.exists():
+        sys.exit(f"Missing {path.relative_to(ROOT)}. Create it first with:\n"
+                 f"  uv run nhindex validate --quarter {quarter} --ltccc-file "
+                 f"data/external/ltccc/PBJ-Nurse-Q{quarter[5]}-{quarter[:4]}.xlsx")
     with path.open() as f:
         rows = list(csv.DictReader(f))
     for r in rows:

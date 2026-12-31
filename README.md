@@ -90,6 +90,9 @@ uv run nhindex report     # -> docs/data_check.md
 uv run pytest
 
 # Check a quarter against LTCCC (file from nursinghome411.org/data/staffing/)
+#   -> docs/validation/ltccc-CA-<quarter>.md, the report (in the repo)
+#   -> data/validation/ltccc-CA-<quarter>.csv, the NH-by-NH comparison (local only, not in git)
+# The site build needs both CSVs, so run both commands before build_site.py.
 uv run nhindex validate --quarter 2026Q2 --ltccc-file data/external/ltccc/PBJ-Nurse-Q2-2026.xlsx
 uv run nhindex validate --quarter 2025Q2 --ltccc-file data/external/ltccc/PBJ-Nurse-Q2-2025.xlsx
 
@@ -104,7 +107,7 @@ uv run nhindex signals --no-save  # while the database is open in the DuckDB vie
 uv run python scripts/rural_agency_check.py   # after `nhindex signals` has saved its tables
 
 # The website -> site/ (GitHub Pages publishes it when site/ changes on main)
-uv run python scripts/build_site.py    # after `nhindex signals` has saved its tables
+uv run python scripts/build_site.py    # after `nhindex signals` and both `nhindex validate` runs
 uv run python scripts/check_site.py    # recalculates every number on the site from the database
 open site/index.html
 ```

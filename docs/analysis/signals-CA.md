@@ -1,7 +1,7 @@
-# Staffing signals: CA, preview
+# Staffing signals: CA
 
-*Calculated December 28, 2026. Not yet published: for review before the site is
-built. NH = nursing home.*
+*Calculated December 28, 2026. These are the figures behind the published site,
+https://adityaoturkar.github.io/Nursing-Home-Staffing-Index/. NH = nursing home.*
 
 ## The four signals
 
@@ -93,6 +93,9 @@ Each top-10 county's weekend drop is recalculated with each of its NHs removed i
 The table gives the lowest and highest result, and which NH's removal causes it. The
 **median NH's drop** is the middle value of the NHs' own weekend drops: when it is far
 below the county figure, a few NHs drive the county result.
+
+Nursing homes shown here were used only to test the calculations. Nothing here
+is a judgment about them.
 
 | County | NHs | Weekend drop | Lowest with one NH removed | Highest with one NH removed | Median NH's drop |
 |---|---:|---:|---:|---:|---:|
