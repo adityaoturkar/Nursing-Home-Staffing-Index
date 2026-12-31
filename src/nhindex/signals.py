@@ -164,6 +164,16 @@ def _geo_sql(level: str) -> str:
 _GROUP_BY = {"county": "state, county_fips5", "rural_urban": "state, rural", "state": "state"}
 
 
+def _table_exists(con, name: str) -> bool:
+    """Whether `name` exists in the database being written to. information_schema lists
+    tables in every attached database too (such as the saved one that `nhindex signals
+    --no-save` attaches read-only), so the search is limited to the current one."""
+    return con.execute(
+        "SELECT count(*) FROM information_schema.tables WHERE table_name = ? "
+        "AND table_catalog = current_database() AND table_schema = current_schema()", [name]
+    ).fetchone()[0] > 0
+
+
 def build_signals(con, states: tuple[str, ...], variants=VARIANTS) -> None:
     """Create `home_quarter_signals` and `signals` (county and state rows, every variant)."""
     build_tagged_days(con, states)
@@ -171,9 +181,7 @@ def build_signals(con, states: tuple[str, ...], variants=VARIANTS) -> None:
     con.execute("DROP TABLE IF EXISTS home_quarter_signals")
     for v in variants:
         con.execute(f"CREATE OR REPLACE TEMP TABLE home_q_base AS {_home_quarters_sql(v)}")
-        has_rucc = con.execute(
-            "SELECT count(*) FROM information_schema.tables WHERE table_name = 'county_rucc'"
-        ).fetchone()[0]
+        has_rucc = _table_exists(con, "county_rucc")
         con.execute(
             "CREATE OR REPLACE TEMP TABLE home_q AS SELECT hq.*, "
             + ("r.rural FROM home_q_base hq LEFT JOIN county_rucc r USING (county_fips5)"
@@ -189,9 +197,7 @@ def build_signals(con, states: tuple[str, ...], variants=VARIANTS) -> None:
                                 || substr(cur.quarter, 5)
             WHERE cur.included AND prev.included
         """)
-        table_exists = con.execute(
-            "SELECT count(*) FROM information_schema.tables WHERE table_name = 'signals'"
-        ).fetchone()[0]
+        table_exists = _table_exists(con, "signals")
         verb = "INSERT INTO signals" if table_exists else "CREATE TABLE signals AS"
         parts = []
         levels = ("county", "rural_urban", "state") if has_rucc else ("county", "state")
@@ -235,9 +241,7 @@ def build_signals(con, states: tuple[str, ...], variants=VARIANTS) -> None:
                 GROUP BY {_GROUP_BY[level]}, hq.quarter
             """)
         con.execute(f"{verb} {' UNION ALL '.join(parts)}")
-        hq_exists = con.execute(
-            "SELECT count(*) FROM information_schema.tables WHERE table_name = 'home_quarter_signals'"
-        ).fetchone()[0]
+        hq_exists = _table_exists(con, "home_quarter_signals")
         verb = "INSERT INTO home_quarter_signals" if hq_exists else "CREATE TABLE home_quarter_signals AS"
         con.execute(f"""{verb}
             SELECT '{v.name}' AS variant, hq.*, b.bd_days, b.bad_days

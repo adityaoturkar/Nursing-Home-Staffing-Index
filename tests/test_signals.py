@@ -167,3 +167,22 @@ def test_left_out_reason_is_recorded(build_quarters):
     got = dict(con.execute("SELECT provnum, left_out_reason FROM home_quarter_signals").fetchall())
     assert got == {"055001": "days with no residents", "055002": "unreported days",
                    "055003": None}
+
+
+def test_works_beside_an_attached_database_that_has_signals(build_quarters, tmp_path):
+    """`nhindex signals --no-save` works in memory with the saved database attached
+    read-only. Tables in that database must not be mistaken for the in-memory ones."""
+    import duckdb
+    saved = tmp_path / "saved.duckdb"
+    with duckdb.connect(str(saved)) as s:
+        s.execute("CREATE TABLE signals AS SELECT 1 AS x")
+        s.execute("CREATE TABLE home_quarter_signals AS SELECT 1 AS x")
+        s.execute("CREATE TABLE county_rucc AS SELECT '06037' AS county_fips5, 1 AS rucc_2023, false AS rural")
+    con = build_quarters({"2026Q2": home_rows("055001") + home_rows("055002") + home_rows("055003")})
+    con.execute(f"ATTACH '{saved.as_posix()}' AS src (READ_ONLY)")
+    build_signals(con, ("CA",), (VARIANTS[0],))
+    assert county(con)["nursing_homes"] == 3
+    assert con.execute("SELECT count(*) FROM home_quarter_signals").fetchone() == (3,)
+    # no county_rucc in memory, so no rural/urban rows (the attached one is not used)
+    assert con.execute("SELECT count(*) FROM signals WHERE level = 'rural_urban'").fetchone() == (0,)
+    assert con.execute("SELECT count(*) FROM src.signals").fetchone() == (1,)  # saved one untouched
